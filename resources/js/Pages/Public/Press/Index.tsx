@@ -9,7 +9,7 @@ import type { Paginated, PressCardData } from '@/Types';
 export default function PressIndex({ releases }: { releases: Paginated<PressCardData> }) {
     return (
         <>
-            <PageHeader title="Press releases" intro="News and announcements from Sandara." back="/more" crumbs={[{ label: 'Home', href: '/' }, { label: 'Press releases' }]} />
+            <PageHeader title="Press releases" intro="News and announcements from SANDARA Aung Co., Limited." back="/more" crumbs={[{ label: 'Home', href: '/' }, { label: 'Press releases' }]} />
             <div className="container-page py-8 sm:py-12">
                 {releases.data.length === 0 ? (
                     <EmptyState icon={<Newspaper />} title="No press releases yet" action={<ButtonLink href="/contact" variant="secondary">Media enquiries</ButtonLink>}>

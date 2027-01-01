@@ -44,7 +44,7 @@ class ProductController extends Controller
 
         $detail = Presenter::productDetail($product);
         $description = $product->seo_description ?: ($product->summary ?: Str::limit(strip_tags((string) $detail['description']), 160))
-            ?: "Enquire about {$product->name} from Sandara. Request grades, packaging, availability and a quotation.";
+            ?: "Enquire about {$product->name} from SANDARA Aung Co., Limited. Request grades, packaging, availability and a quotation.";
 
         $crumbs = [
             ['name' => 'Home', 'url' => '/'],
@@ -67,7 +67,7 @@ class ProductController extends Controller
                         'description' => $description,
                         'image' => array_values(array_map(fn ($i) => url($i['url']), $detail['images']->all())) ?: null,
                         'category' => $product->category->name,
-                        'brand' => ['@type' => 'Brand', 'name' => $product->brand?->name ?? 'Sandara'],
+                        'brand' => ['@type' => 'Brand', 'name' => $product->brand?->name ?? 'SANDARA Aung Co., Limited'],
                         'countryOfOrigin' => $product->origin,
                         'sku' => $product->sku,
                     ]),
@@ -110,7 +110,7 @@ class ProductController extends Controller
         return Inertia::render('Public/Products/Index', [
             'seo' => $this->seo->make([
                 'title' => $category ? ($category->seo_title ?: $category->name.' exporter') : 'Agricultural products, seafood and processed foods',
-                'description' => $category?->seo_description ?: ($category?->summary ?: 'Browse Sandara export, import, frozen, dried fish and processed food products. Send an enquiry for pricing, packaging and availability.'),
+                'description' => $category?->seo_description ?: ($category?->summary ?: 'Browse SANDARA Aung Co., Limited export, import, frozen, dried fish and processed food products. Send an enquiry for pricing, packaging and availability.'),
                 'canonical' => $category ? url('/products/category/'.$category->slug) : url('/products'),
                 // Keep thin, parameterised search results out of the index; category pages stay indexable.
                 'noindex' => filled($filters['q'] ?? null) || filled($filters['brand'] ?? null),

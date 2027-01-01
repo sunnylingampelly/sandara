@@ -48,7 +48,7 @@ export default function More() {
                 title="Company"
                 items={visibleLinks(
                     [
-                        { label: 'About Sandara', href: '/about', icon: Info, description: 'Who we are and how we work' },
+                        { label: 'About SANDARA Aung Co., Limited', href: '/about', icon: Info, description: 'Who we are and how we work' },
                         { label: 'Gallery', href: '/gallery', icon: Images, description: 'Products, facilities and events' },
                         ...moreLinks,
                     ],

@@ -92,7 +92,7 @@ export default function ResourceIndex({ resource, columns, filters, query, recor
 
     return (
         <>
-            <Head title={`${resource.plural} | Sandara admin`} />
+            <Head title={`${resource.plural} | SANDARA Aung Co., Limited admin`} />
             <AdminHeader
                 title={resource.plural}
                 description={resource.description}

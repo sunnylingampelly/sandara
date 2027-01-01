@@ -6,8 +6,8 @@ export function useShared<T extends object = object>() {
 }
 
 const fallbackSite: Site = {
-    name: 'Sandara',
-    legalName: 'San Dara Aung Company Limited',
+    name: 'SANDARA Aung Co., Limited',
+    legalName: 'SANDARA Aung Co., Limited',
     tagline: 'Agricultural trading from Hong Kong',
     phone: null,
     email: null,

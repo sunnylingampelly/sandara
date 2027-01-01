@@ -19,7 +19,7 @@ class GalleryItemController extends ResourceController
 
     protected string $plural = 'Gallery';
 
-    protected string $description = 'Only upload authentic photographs of Sandara products, facilities and people.';
+    protected string $description = 'Only upload authentic photographs of SANDARA Aung Co., Limited products, facilities and people.';
 
     protected array $searchable = ['title', 'caption'];
 

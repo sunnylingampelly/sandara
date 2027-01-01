@@ -15,7 +15,7 @@ interface Achievement {
 export default function Achievements({ achievements }: { achievements: Achievement[] }) {
     return (
         <>
-            <PageHeader title="Achievements" intro="Recognition for Sandara’s work in agricultural trade." back="/more" crumbs={[{ label: 'Home', href: '/' }, { label: 'Achievements' }]} />
+            <PageHeader title="Achievements" intro="Recognition for SANDARA Aung Co., Limited’s work in agricultural trade." back="/more" crumbs={[{ label: 'Home', href: '/' }, { label: 'Achievements' }]} />
             <div className="container-page py-8 sm:py-12">
                 {achievements.length === 0 ? (
                     <EmptyState icon={<Award />} title="No achievements published yet" />

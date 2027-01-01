@@ -24,7 +24,7 @@ export default function Certificates({ certificates }: { certificates: Certifica
         <>
             <PageHeader
                 title="Certificates and registrations"
-                intro="Food safety certification and company registrations held by Sandara."
+                intro="Food safety certification and company registrations held by SANDARA Aung Co., Limited."
                 back="/more"
                 crumbs={[{ label: 'Home', href: '/' }, { label: 'Certificates' }]}
             />

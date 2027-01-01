@@ -22,7 +22,7 @@ export default function Profile() {
 
     return (
         <>
-            <Head title="Your profile | Sandara admin" />
+            <Head title="Your profile | SANDARA Aung Co., Limited admin" />
             <AdminHeader title="Your profile" description={`Signed in as ${auth.user?.roleLabel}.`} />
             <div className="grid max-w-3xl gap-6">
                 <Card as="section" className="p-5 sm:p-6">

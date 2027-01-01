@@ -14,15 +14,15 @@ class SettingsService
     private const CACHE_KEY = 'site-settings';
 
     /** Company details from the Hong Kong business registration certificate. */
-    public const LEGAL_NAME = 'San Dara Aung Company Limited';
+    public const LEGAL_NAME = 'SANDARA Aung Co., Limited';
 
     public const ADDRESS = "No. 5, 17/F, Strand 50\n50 Bonham Strand, Sheung Wan\nHong Kong";
 
     public const TAGLINE = 'Agricultural trading from Hong Kong';
 
-    public const HERO_SUBTITLE = 'From Hong Kong, Sandara sources, grades and ships grains, spices, nuts, seafood and packaged foods for importers, distributors and food manufacturers worldwide.';
+    public const HERO_SUBTITLE = 'From Hong Kong, SANDARA Aung Co., Limited sources, grades and ships grains, spices, nuts, seafood and packaged foods for importers, distributors and food manufacturers worldwide.';
 
-    public const DESCRIPTION = 'Sandara is a Hong Kong agricultural trading company. Browse grains, pulses, spices, nuts, seafood and processed foods, and request a quotation for international delivery.';
+    public const DESCRIPTION = 'SANDARA Aung Co., Limited is a Hong Kong agricultural trading company. Browse grains, pulses, spices, nuts, seafood and processed foods, and request a quotation for international delivery.';
 
     /**
      * Definition of every setting: group => key => [label, type, default, help].
@@ -33,7 +33,7 @@ class SettingsService
     {
         return [
             'general' => [
-                'site_name' => ['label' => 'Site name', 'type' => 'text', 'default' => 'Sandara'],
+                'site_name' => ['label' => 'Site name', 'type' => 'text', 'default' => 'SANDARA Aung Co., Limited'],
                 'legal_name' => ['label' => 'Registered company name', 'type' => 'text', 'default' => self::LEGAL_NAME],
                 'tagline' => ['label' => 'Tagline', 'type' => 'text', 'default' => self::TAGLINE],
                 'founded_year' => ['label' => 'Year founded', 'type' => 'text', 'default' => '', 'help' => 'Shown as "years in trade" on the homepage. Leave empty to hide.'],

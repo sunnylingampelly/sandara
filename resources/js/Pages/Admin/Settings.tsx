@@ -42,7 +42,7 @@ export default function Settings({ groups, values }: { groups: Group[]; values: 
 
     return (
         <>
-            <Head title="Settings | Sandara admin" />
+            <Head title="Settings | SANDARA Aung Co., Limited admin" />
             <AdminHeader title="Settings" description="Contact details, social links, home page text and search engine defaults used across the website." />
             <form onSubmit={submit} noValidate className="grid gap-6 lg:grid-cols-[14rem_1fr]">
                 <nav aria-label="Settings sections" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-col lg:px-0">

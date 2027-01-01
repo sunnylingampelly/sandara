@@ -15,12 +15,12 @@ class PageSeeder extends Seeder
     {
         $pages = [
             'about' => [
-                'title' => 'About Sandara',
-                'summary' => 'Sandara is a Hong Kong agricultural trading and food supply company serving wholesale buyers, distributors and food businesses around the world.',
+                'title' => 'About SANDARA Aung Co., Limited',
+                'summary' => 'SANDARA Aung Co., Limited is a Hong Kong agricultural trading and food supply company serving wholesale buyers, distributors and food businesses around the world.',
                 'body' => <<<'MD'
 ## Who we are
 
-Sandara (San Dara Aung Company Limited) is a trading company registered in Hong Kong, with its office in Sheung Wan. We connect growers, processors and food businesses with the buyers who need reliable supply, and work with importers, wholesalers, distributors and manufacturers who value consistent quality and clear communication.
+SANDARA Aung Co., Limited is a trading company registered in Hong Kong, with its office in Sheung Wan. We connect growers, processors and food businesses with the buyers who need reliable supply, and work with importers, wholesalers, distributors and manufacturers who value consistent quality and clear communication.
 
 ## What we do
 
@@ -43,15 +43,15 @@ MD,
             ],
             'brand-guidelines' => [
                 'title' => 'Brand guidelines',
-                'summary' => 'How to use the Sandara name, logo and colours in partner materials, packaging and media.',
+                'summary' => 'How to use the SANDARA Aung Co., Limited name, logo and colours in partner materials, packaging and media.',
                 'body' => <<<'MD'
 ## Using our brand
 
-Partners, distributors and media may use the Sandara name and logo to refer to our company and products. Please follow these guidelines.
+Partners, distributors and media may use the SANDARA Aung Co., Limited name and logo to refer to our company and products. Please follow these guidelines.
 
-- Use the official logo files supplied by Sandara. Do not redraw, stretch, recolour or add effects to the logo.
+- Use the official logo files supplied by SANDARA Aung Co., Limited. Do not redraw, stretch, recolour or add effects to the logo.
 - Leave clear space around the logo equal to at least the height of the letter "S" in the wordmark.
-- Write the company name as **Sandara**.
+- Write the company name as **SANDARA Aung Co., Limited**.
 - Do not use our brand in a way that suggests endorsement without written approval.
 
 ## Colours
@@ -70,7 +70,7 @@ MD,
             ],
             'privacy-policy' => [
                 'title' => 'Privacy policy',
-                'summary' => 'How Sandara collects, uses and protects personal information submitted through sandara.hk.',
+                'summary' => 'How SANDARA Aung Co., Limited collects, uses and protects personal information submitted through sandara.hk.',
                 'body' => <<<'MD'
 ## Information we collect
 
@@ -82,7 +82,7 @@ We use your information only to reply to your request, prepare quotations, arran
 
 ## Who can see it
 
-Your request is seen by authorised Sandara staff. Our email and hosting providers process data on our behalf.
+Your request is seen by authorised SANDARA Aung Co., Limited staff. Our email and hosting providers process data on our behalf.
 
 ## How long we keep it
 
@@ -103,7 +103,7 @@ MD,
                 'body' => <<<'MD'
 ## Website content
 
-Product information on this website is provided for general guidance. Specifications, grades, packaging, availability and prices are confirmed only in a written quotation or contract from Sandara.
+Product information on this website is provided for general guidance. Specifications, grades, packaging, availability and prices are confirmed only in a written quotation or contract from SANDARA Aung Co., Limited.
 
 ## No online sales
 
@@ -111,7 +111,7 @@ This website does not sell products online or take payments. Orders are agreed d
 
 ## Intellectual property
 
-The Sandara name, logos, photographs and text on this website belong to Sandara or its licensors. Do not reuse them without permission, except as described in our brand guidelines.
+The SANDARA Aung Co., Limited name, logos, photographs and text on this website belong to SANDARA Aung Co., Limited or its licensors. Do not reuse them without permission, except as described in our brand guidelines.
 
 ## Links
 

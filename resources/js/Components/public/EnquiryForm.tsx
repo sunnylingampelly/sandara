@@ -284,7 +284,7 @@ function EnquiryCore({
 
     const consent = (
         <p className="text-center text-xs leading-relaxed text-muted">
-            By sending, you agree that Sandara may contact you about this request.
+            By sending, you agree that SANDARA Aung Co., Limited may contact you about this request.
             {!site.nav.hidden.includes('/privacy-policy') && (
                 <>
                     {' '}

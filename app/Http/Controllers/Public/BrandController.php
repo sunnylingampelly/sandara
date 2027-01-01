@@ -18,7 +18,7 @@ class BrandController extends Controller
         return Inertia::render('Public/Brands/Index', [
             'seo' => $this->seo->make([
                 'title' => 'Our brands',
-                'description' => 'The brands Sandara supplies to wholesale, retail and food-service buyers.',
+                'description' => 'The brands SANDARA Aung Co., Limited supplies to wholesale, retail and food-service buyers.',
             ]),
             'brands' => Brand::query()->active()->ordered()
                 ->withCount(['products' => fn ($q) => $q->active()])->get()

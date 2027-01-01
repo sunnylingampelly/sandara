@@ -30,7 +30,7 @@ class PageController extends Controller
         $offices = Office::query()->active()->ordered()->get();
 
         return Inertia::render('Public/About', [
-            'seo' => $this->seo->make(['title' => $page->seo_title ?: 'About Sandara, Hong Kong', 'description' => $page->seo_description ?: $page->summary, 'jsonLd' => [$this->seo->organization()]]),
+            'seo' => $this->seo->make(['title' => $page->seo_title ?: 'About SANDARA Aung Co., Limited, Hong Kong', 'description' => $page->seo_description ?: $page->summary, 'jsonLd' => [$this->seo->organization()]]),
             'page' => $this->pagePayload($page),
             'facts' => [
                 ['label' => 'Headquarters', 'value' => config('sandara.locality').', '.config('sandara.region')],
@@ -49,7 +49,7 @@ class PageController extends Controller
         $members = TeamMember::query()->active()->ordered()->get();
 
         return Inertia::render('Public/Team', [
-            'seo' => $this->seo->make(['title' => 'Our team', 'description' => 'Meet the people behind Sandara.']),
+            'seo' => $this->seo->make(['title' => 'Our team', 'description' => 'Meet the people behind SANDARA Aung Co., Limited.']),
             'leadership' => $members->where('department', 'leadership')->values()->map(fn ($m) => $this->member($m)),
             'operations' => $members->where('department', '!=', 'leadership')->values()->map(fn ($m) => $this->member($m)),
         ]);
@@ -58,7 +58,7 @@ class PageController extends Controller
     public function certificates(): Response
     {
         return Inertia::render('Public/Certificates', [
-            'seo' => $this->seo->make(['title' => 'Certificates and registrations', 'description' => 'Company registrations, food safety certification and trade licences held by Sandara.']),
+            'seo' => $this->seo->make(['title' => 'Certificates and registrations', 'description' => 'Company registrations, food safety certification and trade licences held by SANDARA Aung Co., Limited.']),
             'certificates' => Certificate::query()->active()->ordered()->with('office:id,name,country')->get()
                 ->map(fn ($c) => [
                     'id' => $c->id, 'title' => $c->title, 'issuer' => $c->issuer, 'country' => $c->country,
@@ -73,7 +73,7 @@ class PageController extends Controller
     public function achievements(): Response
     {
         return Inertia::render('Public/Achievements', [
-            'seo' => $this->seo->make(['title' => 'Achievements and awards', 'description' => 'Awards and recognition received by Sandara.']),
+            'seo' => $this->seo->make(['title' => 'Achievements and awards', 'description' => 'Awards and recognition received by SANDARA Aung Co., Limited.']),
             'achievements' => Achievement::query()->active()->orderByDesc('year')->ordered()->get()
                 ->map(fn ($a) => $a->only(['id', 'title', 'year', 'awarded_by', 'description', 'image_url', 'link_url'])),
         ]);
@@ -82,7 +82,7 @@ class PageController extends Controller
     public function globalPresence(): Response
     {
         return Inertia::render('Public/GlobalPresence', [
-            'seo' => $this->seo->make(['title' => 'Global presence', 'description' => 'Sandara offices and the markets we serve.']),
+            'seo' => $this->seo->make(['title' => 'Global presence', 'description' => 'SANDARA Aung Co., Limited offices and the markets we serve.']),
             'offices' => Office::query()->active()->ordered()->get()->map(fn ($o) => Presenter::office($o)),
         ]);
     }
@@ -90,7 +90,7 @@ class PageController extends Controller
     public function gallery(): Response
     {
         return Inertia::render('Public/Gallery', [
-            'seo' => $this->seo->make(['title' => 'Gallery', 'description' => 'Photographs of Sandara products, processing facilities, offices and events.']),
+            'seo' => $this->seo->make(['title' => 'Gallery', 'description' => 'Photographs of SANDARA Aung Co., Limited products, processing facilities, offices and events.']),
             'items' => GalleryItem::query()->active()->ordered()->get()
                 ->map(fn ($g) => ['id' => $g->id, 'title' => $g->title, 'caption' => $g->caption, 'category' => $g->category, 'url' => $g->image_url]),
             'categories' => collect(GalleryItem::CATEGORIES)->map(fn ($label, $value) => compact('value', 'label'))->values(),

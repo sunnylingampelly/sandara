@@ -455,7 +455,7 @@ export default function Home({ hero, stats, categories, featured, brands, office
                     <SectionHeading
                         id="press-title"
                         eyebrow="News"
-                        title="Latest from Sandara"
+                        title="Latest from SANDARA Aung Co., Limited"
                         action={
                             <Link href="/press-releases" className="inline-flex min-h-11 items-center gap-1 font-semibold text-forest-700 hover:underline">
                                 All press releases <ArrowRight className="size-4" aria-hidden />

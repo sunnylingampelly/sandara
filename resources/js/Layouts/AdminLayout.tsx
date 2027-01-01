@@ -121,8 +121,8 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             <Link href="/admin" className="mb-6 flex items-center gap-2.5 px-3">
                 <BrandMark />
                 <span>
-                    <span className="block font-heading text-base font-extrabold text-white">Sandara</span>
-                    <span className="block text-xs text-forest-300">Administration</span>
+                    <span className="block font-heading text-base font-extrabold text-white">SANDARA</span>
+                    <span className="block text-xs text-forest-300">Aung Co., Limited · Admin</span>
                 </span>
             </Link>
             <div className="flex-1 overflow-y-auto pr-1">
@@ -160,7 +160,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
                 <button type="button" onClick={() => setMenuOpen(true)} className="inline-flex size-11 items-center justify-center rounded-full hover:bg-cream" aria-label="Open menu">
                     <Menu className="size-5" aria-hidden />
                 </button>
-                <span className="font-heading font-extrabold text-forest-900">Sandara admin</span>
+                <span className="font-heading font-extrabold text-forest-900">SANDARA Aung Co., Limited admin</span>
                 <span className="size-11" />
             </header>
             <Sheet open={menuOpen} onClose={() => setMenuOpen(false)} title="Menu" placement="side">

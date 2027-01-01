@@ -68,7 +68,7 @@ export default function EnquiriesIndex({ enquiries, filters, statuses, types, st
 
     return (
         <>
-            <Head title="Enquiries | Sandara admin" />
+            <Head title="Enquiries | SANDARA Aung Co., Limited admin" />
             <AdminHeader
                 title="Enquiries"
                 description="Product enquiries, quotation requests, callbacks and messages from the website."

@@ -149,7 +149,7 @@ export default function ProductShow({ product, related }: Props) {
                         )}
                     </div>
                     <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-                        {product.summary ?? `Sandara supplies ${product.name.toLowerCase()} to importers, wholesalers and distributors. Send an enquiry for current grades, packaging options, pricing and availability.`}
+                        {product.summary ?? `SANDARA Aung Co., Limited supplies ${product.name.toLowerCase()} to importers, wholesalers and distributors. Send an enquiry for current grades, packaging options, pricing and availability.`}
                     </p>
 
                     <div className="mt-6 hidden gap-3 sm:flex">
@@ -192,7 +192,7 @@ export default function ProductShow({ product, related }: Props) {
                         </Card>
                         <div className="mt-4">
                             <p className="mb-2 text-sm font-semibold text-muted">Prefer to talk?</p>
-                            <ContactActions message={`Hello Sandara, I am interested in ${product.name}.`} />
+                            <ContactActions message={`Hello SANDARA Aung Co., Limited, I am interested in ${product.name}.`} />
                         </div>
                     </section>
                 </div>
@@ -232,7 +232,7 @@ export default function ProductShow({ product, related }: Props) {
             >
                 <div className="flex gap-2">
                     {site.phone && (
-                        <ButtonLink href={telHref(site.phone)} variant="secondary" className="w-14 shrink-0 px-0" aria-label="Call Sandara">
+                        <ButtonLink href={telHref(site.phone)} variant="secondary" className="w-14 shrink-0 px-0" aria-label="Call SANDARA Aung Co., Limited">
                             <Phone className="size-5" aria-hidden />
                         </ButtonLink>
                     )}

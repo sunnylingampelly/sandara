@@ -66,7 +66,7 @@ export default function EnquiryShow({ enquiry, statuses, staff, canDelete }: { e
 
     return (
         <>
-            <Head title={`${enquiry.reference} | Sandara admin`} />
+            <Head title={`${enquiry.reference} | SANDARA Aung Co., Limited admin`} />
             <AdminHeader
                 back={
                     <Link href="/admin/enquiries" className="-ml-2 mb-2 inline-flex min-h-10 items-center gap-1 rounded-lg px-2 text-sm font-semibold text-forest-700 hover:bg-forest-50">
@@ -99,7 +99,7 @@ export default function EnquiryShow({ enquiry, statuses, staff, canDelete }: { e
                                 </ButtonLink>
                             )}
                             {enquiry.phone && (
-                                <ButtonLink href={whatsappHref(enquiry.phone, `Hello ${enquiry.name}, this is Sandara about your request ${enquiry.reference}.`)} variant="secondary" icon={<MessageCircle className="size-4" aria-hidden />} full>
+                                <ButtonLink href={whatsappHref(enquiry.phone, `Hello ${enquiry.name}, this is SANDARA Aung Co., Limited about your request ${enquiry.reference}.`)} variant="secondary" icon={<MessageCircle className="size-4" aria-hidden />} full>
                                     WhatsApp
                                 </ButtonLink>
                             )}

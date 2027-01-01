@@ -17,7 +17,7 @@ export default function Login() {
     return (
         <main className="flex min-h-dvh items-center justify-center bg-forest-950 px-4 py-12">
             <Head>
-                <title>Sign in | Sandara admin</title>
+                <title>Sign in | SANDARA Aung Co., Limited admin</title>
                 <meta name="robots" content="noindex, nofollow" />
             </Head>
             <Flash />
@@ -25,7 +25,7 @@ export default function Login() {
                 <div className="mb-6 flex items-center justify-center gap-3">
                     <BrandMark className="size-12" />
                     <div>
-                        <p className="font-heading text-xl font-extrabold text-white">Sandara</p>
+                        <p className="font-heading text-xl font-extrabold text-white">SANDARA Aung Co., Limited</p>
                         <p className="text-sm text-forest-300">Website administration</p>
                     </div>
                 </div>

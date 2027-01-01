@@ -17,10 +17,10 @@ export default function Error({ status }: { status: number }) {
     return (
         <main className="flex min-h-dvh flex-col items-center justify-center bg-cream px-6 py-16 text-center">
             <Head>
-                <title>{`${title} | Sandara`}</title>
+                <title>{`${title} | SANDARA Aung Co., Limited`}</title>
                 <meta name="robots" content="noindex" />
             </Head>
-            <BrandMark alt="Sandara" className="size-16 rounded-2xl p-1.5" />
+            <BrandMark alt="SANDARA Aung Co., Limited" className="size-16 rounded-2xl p-1.5" />
             <p className="mt-6 font-heading text-6xl font-extrabold text-forest-200">{status}</p>
             <h1 className="mt-2 text-2xl font-extrabold sm:text-3xl">{title}</h1>
             <p className="mt-2 max-w-md text-muted">{text}</p>

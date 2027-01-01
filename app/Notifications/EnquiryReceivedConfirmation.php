@@ -41,6 +41,6 @@ class EnquiryReceivedConfirmation extends Notification implements ShouldQueue
 
         return $mail
             ->line('If your request is urgent, call us on '.$settings->get('primary_phone').'.')
-            ->salutation('Sandara team');
+            ->salutation('SANDARA Aung Co., Limited team');
     }
 }

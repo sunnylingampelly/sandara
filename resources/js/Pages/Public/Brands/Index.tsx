@@ -9,7 +9,7 @@ export default function BrandsIndex({ brands }: { brands: BrandCardData[] }) {
         <>
             <PageHeader
                 title="Our brands"
-                intro="The brands Sandara supplies to wholesale, retail and food-service buyers."
+                intro="The brands SANDARA Aung Co., Limited supplies to wholesale, retail and food-service buyers."
                 back="/"
                 crumbs={[{ label: 'Home', href: '/' }, { label: 'Brands' }]}
             />

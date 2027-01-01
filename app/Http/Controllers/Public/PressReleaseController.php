@@ -16,7 +16,7 @@ class PressReleaseController extends Controller
     public function index(): Response
     {
         return Inertia::render('Public/Press/Index', [
-            'seo' => $this->seo->make(['title' => 'Press releases', 'description' => 'News and announcements from Sandara']),
+            'seo' => $this->seo->make(['title' => 'Press releases', 'description' => 'News and announcements from SANDARA Aung Co., Limited']),
             'releases' => PressRelease::query()->published()->latest('published_at')->paginate(12)
                 ->through(fn ($p) => Presenter::pressCard($p)),
         ]);
@@ -36,7 +36,7 @@ class PressReleaseController extends Controller
                     '@context' => 'https://schema.org', '@type' => 'NewsArticle', 'headline' => $pressRelease->title,
                     'datePublished' => $pressRelease->published_at?->toIso8601String(),
                     'dateModified' => $pressRelease->updated_at?->toIso8601String(),
-                    'publisher' => ['@type' => 'Organization', 'name' => 'Sandara'],
+                    'publisher' => ['@type' => 'Organization', 'name' => 'SANDARA Aung Co., Limited'],
                 ]],
             ]),
             'release' => [...Presenter::pressCard($pressRelease), 'body' => Presenter::markdown($pressRelease->body)],

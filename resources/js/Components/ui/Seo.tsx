@@ -14,7 +14,7 @@ export function Seo({ seo }: { seo?: SeoData | null }) {
             <meta head-key="og:title" property="og:title" content={seo.title} />
             <meta head-key="og:description" property="og:description" content={seo.description} />
             <meta head-key="og:url" property="og:url" content={seo.canonical} />
-            <meta head-key="og:site_name" property="og:site_name" content="Sandara" />
+            <meta head-key="og:site_name" property="og:site_name" content="SANDARA Aung Co., Limited" />
             <meta head-key="og:locale" property="og:locale" content="en_HK" />
             {seo.image && <meta head-key="og:image" property="og:image" content={seo.image} />}
             <meta head-key="twitter:card" name="twitter:card" content={seo.image ? 'summary_large_image' : 'summary'} />

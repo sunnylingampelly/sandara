@@ -79,7 +79,7 @@ export default function Quote({ product, productGroups }: { product: ProductCard
                     {hasContact && (
                         <Card className="p-5">
                             <h2 className="mb-3 text-base font-bold">Prefer to talk?</h2>
-                            <ContactActions stacked message={product ? `Hello Sandara, I would like a quote for ${product.name}.` : undefined} />
+                            <ContactActions stacked message={product ? `Hello SANDARA Aung Co., Limited, I would like a quote for ${product.name}.` : undefined} />
                         </Card>
                     )}
                 </aside>

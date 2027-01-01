@@ -96,7 +96,7 @@ export default function BrandShow({ brand, products, otherBrands }: Props) {
             {otherBrands.length > 0 && (
                 <section className="container-page py-10 sm:py-14" aria-labelledby="other-brands">
                     <h2 id="other-brands" className="mb-5 text-2xl font-extrabold">
-                        Other Sandara brands
+                        Other SANDARA Aung Co., Limited brands
                     </h2>
                     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         {otherBrands.map((b) => (

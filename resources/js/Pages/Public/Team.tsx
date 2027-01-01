@@ -42,7 +42,7 @@ function MemberCard({ member, large }: { member: Member; large?: boolean }) {
 export default function Team({ leadership, operations }: { leadership: Member[]; operations: Member[] }) {
     return (
         <>
-            <PageHeader title="Our team" intro="The people who source, check and deliver Sandara products." back="/more" crumbs={[{ label: 'Home', href: '/' }, { label: 'Our team' }]} />
+            <PageHeader title="Our team" intro="The people who source, check and deliver SANDARA Aung Co., Limited products." back="/more" crumbs={[{ label: 'Home', href: '/' }, { label: 'Our team' }]} />
             <div className="container-page space-y-12 py-8 sm:py-12">
                 {leadership.length === 0 && operations.length === 0 && <EmptyState icon={<Users />} title="Team profiles coming soon" />}
                 {leadership.length > 0 && (

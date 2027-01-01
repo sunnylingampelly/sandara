@@ -45,7 +45,7 @@ export default function Dashboard({ enquiries, content }: Props) {
 
     return (
         <>
-            <Head title="Dashboard | Sandara admin" />
+            <Head title="Dashboard | SANDARA Aung Co., Limited admin" />
             <AdminHeader title={`Welcome, ${auth.user?.name.split(' ')[0]}`} description="Here is what needs your attention today." />
 
             {enquiries && (

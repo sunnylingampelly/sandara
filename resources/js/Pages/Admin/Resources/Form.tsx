@@ -92,7 +92,7 @@ export default function ResourceForm({ resource, record, fields, values }: Props
 
     return (
         <>
-            <Head title={`${record ? `Edit ${record.title}` : `New ${resource.singular.toLowerCase()}`} | Sandara admin`} />
+            <Head title={`${record ? `Edit ${record.title}` : `New ${resource.singular.toLowerCase()}`} | SANDARA Aung Co., Limited admin`} />
             <AdminHeader
                 back={
                     <Link href={base} className="-ml-2 mb-2 inline-flex min-h-10 items-center gap-1 rounded-lg px-2 text-sm font-semibold text-forest-700 hover:bg-forest-50">

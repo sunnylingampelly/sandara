@@ -21,7 +21,7 @@ class ContactController extends Controller
         $type = in_array($request->query('type'), ['callback', 'contact'], true) ? $request->query('type') : 'contact';
 
         return Inertia::render('Public/Contact', [
-            'seo' => $this->seo->make(['title' => 'Contact us', 'description' => 'Contact Sandara: send a message or request a callback, and our sales team will reply within one to two business days.']),
+            'seo' => $this->seo->make(['title' => 'Contact us', 'description' => 'Contact SANDARA Aung Co., Limited: send a message or request a callback, and our sales team will reply within one to two business days.']),
             'offices' => Office::query()->active()->ordered()->get()->map(fn ($o) => Presenter::office($o)),
             'initialType' => $type,
         ]);
@@ -35,7 +35,7 @@ class ContactController extends Controller
         }
 
         return Inertia::render('Public/Quote', [
-            'seo' => $this->seo->make(['title' => 'Request a quote', 'description' => 'Request a quotation for grains, spices, nuts, seafood or processed foods from Sandara. We reply within one to two business days.', 'noindex' => (bool) $product]),
+            'seo' => $this->seo->make(['title' => 'Request a quote', 'description' => 'Request a quotation for grains, spices, nuts, seafood or processed foods from SANDARA Aung Co., Limited. We reply within one to two business days.', 'noindex' => (bool) $product]),
             'product' => $product ? Presenter::productCard($product) : null,
             // Every listed product, grouped by category, for the product dropdown.
             'productGroups' => Category::query()->active()->ordered()

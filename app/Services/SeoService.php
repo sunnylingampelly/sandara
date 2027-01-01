@@ -18,7 +18,7 @@ class SeoService
      */
     public function make(array $meta = []): array
     {
-        $site = $this->settings->get('site_name', 'Sandara');
+        $site = $this->settings->get('site_name', 'SANDARA Aung Co., Limited');
         $title = filled($meta['title'] ?? null) ? $meta['title'].' | '.$site : $site.' | '.$this->settings->get('tagline');
         $description = Str::limit(strip_tags((string) ($meta['description'] ?? $this->settings->get('default_description'))), 300);
         $image = $meta['image'] ?? app(MediaService::class)->url($this->settings->get('og_image')) ?: '/images/og-default.jpg';
