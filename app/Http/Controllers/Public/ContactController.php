@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use App\Models\Office;
 use App\Models\Product;
 use App\Services\SeoService;
@@ -36,6 +37,13 @@ class ContactController extends Controller
         return Inertia::render('Public/Quote', [
             'seo' => $this->seo->make(['title' => 'Request a quote', 'description' => 'Request a quotation for grains, spices, nuts, seafood or processed foods from Sandara. We reply within one to two business days.', 'noindex' => (bool) $product]),
             'product' => $product ? Presenter::productCard($product) : null,
+            // Every listed product, grouped by category, for the product dropdown.
+            'productGroups' => Category::query()->active()->ordered()
+                ->with(['products' => fn ($q) => $q->active()->ordered()->select(['id', 'name', 'category_id'])])
+                ->get(['id', 'name'])
+                ->filter(fn ($c) => $c->products->isNotEmpty())
+                ->map(fn ($c) => ['label' => $c->name, 'options' => $c->products->map(fn ($p) => ['id' => $p->id, 'name' => $p->name])->values()])
+                ->values(),
         ]);
     }
 }

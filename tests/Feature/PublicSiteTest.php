@@ -57,6 +57,18 @@ class PublicSiteTest extends TestCase
         $this->assertSame(1, Product::query()->where('slug', 'cashew-kernels')->value('view_count'));
     }
 
+    public function test_quote_page_lists_every_active_product_by_category(): void
+    {
+        Product::query()->where('slug', 'black-pepper')->update(['is_active' => false]);
+
+        $this->get('/quote')->assertInertia(fn (Assert $page) => $page
+            ->component('Public/Quote')
+            ->has('productGroups', 5)
+            ->where('productGroups.1.label', 'Spices and herbs')
+            ->where('productGroups', fn ($groups) => collect($groups)->sum(fn ($g) => count($g['options'])) === 27
+                && ! collect($groups)->flatMap(fn ($g) => $g['options'])->pluck('name')->contains('Black Pepper')));
+    }
+
     public function test_hidden_products_and_unknown_pages_return_404(): void
     {
         Product::query()->where('slug', 'fried-garlic')->update(['is_active' => false]);

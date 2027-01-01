@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Expand, MessageSquareText, Phone } from 'lucide-
 import { useEffect, useRef, useState } from 'react';
 import { ProductCard } from '@/Components/public/Cards';
 import { ContactActions } from '@/Components/public/ContactActions';
-import { EnquiryForm } from '@/Components/public/EnquiryForm';
+import { EnquiryForm, EnquirySheet } from '@/Components/public/EnquiryForm';
 import { Button, ButtonLink } from '@/Components/ui/Button';
 import { Lightbox } from '@/Components/ui/Lightbox';
 import { Media } from '@/Components/ui/Media';
@@ -53,7 +53,12 @@ export default function ProductShow({ product, related }: Props) {
         if (el) setActive(Math.round(el.scrollLeft / el.clientWidth));
     };
 
-    const scrollToForm = () => {
+    const [sheetOpen, setSheetOpen] = useState(false);
+    const enquireProduct = { id: product.id, name: product.name };
+
+    // Phones and tablets get the form in a sheet; desktops scroll to it on the page.
+    const startEnquiry = () => {
+        if (window.matchMedia('(max-width: 1023px)').matches) return setSheetOpen(true);
         const form = document.getElementById('enquire');
         form?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         window.setTimeout(() => form?.querySelector<HTMLInputElement>('input:not([type=hidden])')?.focus({ preventScroll: true }), 400);
@@ -148,7 +153,7 @@ export default function ProductShow({ product, related }: Props) {
                     </p>
 
                     <div className="mt-6 hidden gap-3 sm:flex">
-                        <Button size="lg" onClick={scrollToForm} icon={<MessageSquareText className="size-5" aria-hidden />}>
+                        <Button size="lg" onClick={startEnquiry} icon={<MessageSquareText className="size-5" aria-hidden />}>
                             Enquire about this product
                         </Button>
                         <ButtonLink href={`/quote?product=${product.slug}`} variant="secondary" size="lg">
@@ -178,7 +183,12 @@ export default function ProductShow({ product, related }: Props) {
                                 Send an enquiry
                             </h2>
                             <p className="mt-1 text-sm text-muted">Prices depend on grade, quantity and destination, so we quote every order individually.</p>
-                            <EnquiryForm type="product" product={{ id: product.id, name: product.name }} className="mt-5" idPrefix="product" />
+                            <div className="hidden lg:block">
+                                <EnquiryForm type="product" product={enquireProduct} className="mt-5" idPrefix="product" />
+                            </div>
+                            <Button full size="lg" className="mt-4 lg:hidden" onClick={() => setSheetOpen(true)} icon={<MessageSquareText className="size-5" aria-hidden />}>
+                                Send an enquiry
+                            </Button>
                         </Card>
                         <div className="mt-4">
                             <p className="mb-2 text-sm font-semibold text-muted">Prefer to talk?</p>
@@ -215,7 +225,7 @@ export default function ProductShow({ product, related }: Props) {
             {/* Sticky mobile enquiry bar, above the bottom tab bar */}
             <div
                 className={cn(
-                    'fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 border-t border-line bg-white/95 px-4 py-2.5 backdrop-blur transition-all duration-200 typing:hidden sm:hidden',
+                    'fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 border-t border-line bg-white/95 px-4 py-2.5 backdrop-blur transition-all duration-200 typing:hidden lg:hidden',
                     formInView && 'pointer-events-none translate-y-4 opacity-0',
                 )}
                 inert={formInView}
@@ -226,13 +236,14 @@ export default function ProductShow({ product, related }: Props) {
                             <Phone className="size-5" aria-hidden />
                         </ButtonLink>
                     )}
-                    <Button full onClick={scrollToForm} icon={<MessageSquareText className="size-5" aria-hidden />}>
+                    <Button full onClick={() => setSheetOpen(true)} icon={<MessageSquareText className="size-5" aria-hidden />}>
                         Enquire now
                     </Button>
                 </div>
             </div>
-            <div className="h-16 sm:hidden" aria-hidden />
+            <div className="h-16 lg:hidden" aria-hidden />
 
+            <EnquirySheet type="product" product={enquireProduct} idPrefix="product-sheet" open={sheetOpen} onClose={() => setSheetOpen(false)} />
             <Lightbox images={images.map((i) => ({ url: i.url, alt: i.alt }))} index={viewer} onClose={() => setViewer(null)} onIndexChange={setViewer} />
         </>
     );

@@ -1,8 +1,8 @@
-import { Clock, MessageSquareText, PhoneCall } from 'lucide-react';
-import { useState } from 'react';
+import { ChevronRight, Clock, MessageSquareText, PhoneCall } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { OfficeCard } from '@/Components/public/Cards';
 import { ContactActions } from '@/Components/public/ContactActions';
-import { EnquiryForm } from '@/Components/public/EnquiryForm';
+import { EnquiryForm, EnquirySheet } from '@/Components/public/EnquiryForm';
 import { PageHeader } from '@/Components/public/PageHeader';
 import { Card } from '@/Components/ui/Misc';
 import { useSite } from '@/Hooks/useShared';
@@ -14,16 +14,40 @@ type Tab = 'contact' | 'callback';
 export default function Contact({ offices, initialType }: { offices: OfficeData[]; initialType: Tab }) {
     const site = useSite();
     const [tab, setTab] = useState<Tab>(initialType);
-    const tabs: { key: Tab; label: string; icon: typeof PhoneCall }[] = [
-        { key: 'contact', label: 'Send a message', icon: MessageSquareText },
-        { key: 'callback', label: 'Request a callback', icon: PhoneCall },
+    const [sheet, setSheet] = useState<Tab | null>(null);
+
+    // A link that asks for a specific form (e.g. "Request a callback") opens it straight away on phones.
+    useEffect(() => {
+        if (new URLSearchParams(window.location.search).has('type') && window.matchMedia('(max-width: 1023px)').matches) setSheet(initialType);
+    }, [initialType]);
+    const tabs: { key: Tab; label: string; icon: typeof PhoneCall; description: string }[] = [
+        { key: 'contact', label: 'Send a message', icon: MessageSquareText, description: 'We reply within one to two business days' },
+        { key: 'callback', label: 'Request a callback', icon: PhoneCall, description: 'Pick a time and we will call you' },
     ];
 
     return (
         <>
             <PageHeader title="Contact us" intro="Questions about products, partnerships or orders? Send a message or ask us to call you back." back="/" crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
             <div className="container-page grid gap-8 py-8 sm:py-12 lg:grid-cols-[1.3fr_1fr]">
-                <Card className="p-5 sm:p-6">
+                {/* Phones and tablets: each option opens its form in a sheet */}
+                <ul className="divide-y divide-line overflow-hidden rounded-[var(--radius-card)] border border-line bg-white shadow-card lg:hidden">
+                    {tabs.map(({ key, label, icon: Icon, description }) => (
+                        <li key={key}>
+                            <button type="button" onClick={() => setSheet(key)} className="flex min-h-20 w-full items-center gap-4 px-4 py-3 text-left active:bg-cream">
+                                <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-forest-900 text-gold-300">
+                                    <Icon className="size-5" aria-hidden />
+                                </span>
+                                <span className="min-w-0 flex-1">
+                                    <span className="block font-bold text-forest-950">{label}</span>
+                                    <span className="block text-sm text-muted">{description}</span>
+                                </span>
+                                <ChevronRight className="size-5 shrink-0 text-forest-300" aria-hidden />
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+
+                <Card className="hidden p-6 lg:block">
                     <div role="tablist" aria-label="Contact method" className="mb-5 grid grid-cols-2 gap-1 rounded-2xl bg-cream p-1">
                         {tabs.map(({ key, label, icon: Icon }) => (
                             <button
@@ -62,6 +86,9 @@ export default function Contact({ offices, initialType }: { offices: OfficeData[
                     </Card>
                 </aside>
             </div>
+            {tabs.map(({ key }) => (
+                <EnquirySheet key={key} type={key} idPrefix={`${key}-sheet`} open={sheet === key} onClose={() => setSheet(null)} />
+            ))}
             {offices.length > 0 && (
             <section className="border-t border-line bg-white py-10 sm:py-14" aria-labelledby="offices-title">
                 <div className="container-page">

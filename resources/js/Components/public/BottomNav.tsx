@@ -20,7 +20,9 @@ export function BottomNav() {
     const site = useSite();
     // Until a brand is published, the Brands tab becomes a shortcut to the quote form.
     const tabs = site.nav.hidden.includes('/brands') ? allTabs.map((t) => (t.href === '/brands' ? { label: 'Quote', href: '/quote', icon: PackageCheck } : t)) : allTabs;
-    const active = (href: string) => (href === '/more' ? moreSection.some((h) => isActive(url, h)) : isActive(url, href));
+    // "More" lights up for secondary pages, but never alongside a tab that matches the page itself.
+    const ownTab = tabs.some((t) => t.href !== '/more' && isActive(url, t.href));
+    const active = (href: string) => (href === '/more' ? !ownTab && moreSection.some((h) => isActive(url, h)) : isActive(url, href));
 
     return (
         <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-safe backdrop-blur transition-transform duration-200 typing:pointer-events-none typing:translate-y-full lg:hidden">
