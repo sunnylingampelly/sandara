@@ -88,6 +88,16 @@ class HandleInertiaRequests extends Middleware
             'whatsapp' => preg_replace('/\D+/', '', (string) $settings['whatsapp_number']) ?: null,
             'hours' => $settings['business_hours'] ?: null,
             'address' => $settings['head_office_address'],
+            'location' => [
+                'timezone' => config('sandara.timezone'),
+                'timezoneLabel' => config('sandara.timezone_label'),
+                'utcOffset' => config('sandara.utc_offset'),
+                'locality' => config('sandara.locality'),
+                'region' => config('sandara.region'),
+                'mapUrl' => filled($settings['head_office_address'])
+                    ? 'https://www.google.com/maps/search/?api=1&query='.rawurlencode(preg_replace('/\s*\R\s*/', ', ', trim($settings['head_office_address'])))
+                    : null,
+            ],
             'social' => array_filter([
                 'facebook' => $settings['facebook_url'],
                 'instagram' => $settings['instagram_url'],

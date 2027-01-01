@@ -43,3 +43,4 @@ Replace them with Sandara's own photos before launch, or keep this credit list p
 | `products/mango-pickle.jpg` | [Achar goês em Lisboa.jpg](https://commons.wikimedia.org/wiki/File:Achar_go%C3%AAs_em_Lisboa.jpg) | Adriao | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `products/chilli-paste.jpg` | [Samabal Tempoyak.jpg](https://commons.wikimedia.org/wiki/File:Samabal_Tempoyak.jpg) | Mdsheth1986 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `products/dried-red-chilli.jpg` | [Moroccan spices.jpg](https://commons.wikimedia.org/wiki/File:Moroccan_spices.jpg) | Kyle Simourd | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| `stock/hong-kong-port.jpg` | [Hong Kong Harbour 4.jpg](https://commons.wikimedia.org/wiki/File:Hong_Kong_Harbour_4.jpg) | Wilfredo Rodríguez (Wilfredor) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |

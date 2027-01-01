@@ -30,9 +30,11 @@ class PageController extends Controller
         $offices = Office::query()->active()->ordered()->get();
 
         return Inertia::render('Public/About', [
-            'seo' => $this->seo->make(['title' => $page->seo_title ?: 'About Sandara', 'description' => $page->seo_description ?: $page->summary, 'jsonLd' => [$this->seo->organization()]]),
+            'seo' => $this->seo->make(['title' => $page->seo_title ?: 'About Sandara, Hong Kong', 'description' => $page->seo_description ?: $page->summary, 'jsonLd' => [$this->seo->organization()]]),
             'page' => $this->pagePayload($page),
             'facts' => [
+                ['label' => 'Headquarters', 'value' => config('sandara.locality').', '.config('sandara.region')],
+                ['label' => 'Registered company', 'value' => $settings->get('legal_name') ?: null],
                 ['label' => 'Founded', 'value' => $settings->get('founded_year') ?: null],
                 ['label' => 'Offices', 'value' => $offices->isEmpty() ? null : $offices->count().' in '.$offices->pluck('country_code')->unique()->count().' '.Str::plural('country', $offices->pluck('country_code')->unique()->count())],
                 ['label' => 'Products', 'value' => ($n = Product::query()->active()->count()) ? $n.' listed across '.Category::query()->active()->count().' categories' : null],

@@ -1,14 +1,17 @@
 import { Link } from '@inertiajs/react';
 import {
+    Anchor,
     ArrowRight,
     BadgeCheck,
     Boxes,
     ClipboardCheck,
     FileText,
+    Globe,
     Handshake,
+    Landmark,
+    MapPin,
     MessageSquareText,
     PackageCheck,
-    Ruler,
     Scale,
     Search,
     Ship,
@@ -16,9 +19,11 @@ import {
 } from 'lucide-react';
 import { BrandCard, CategoryTile, PressCard, ProductCard } from '@/Components/public/Cards';
 import { ContactActions } from '@/Components/public/ContactActions';
+import { LocalTime } from '@/Components/public/LocalTime';
 import { SectionHeading } from '@/Components/public/PageHeader';
 import { ButtonLink } from '@/Components/ui/Button';
 import { CategoryIcon } from '@/Components/ui/Media';
+import { useSite } from '@/Hooks/useShared';
 import { cn } from '@/Utils';
 import type { BrandCardData, CategoryData, OfficeData, PressCardData, ProductCardData } from '@/Types';
 
@@ -35,8 +40,8 @@ interface Props {
 
 /** Short promises shown along the bottom of the hero. Draft copy: confirm each with Sandara before launch. */
 const assurances = [
+    { icon: Landmark, label: 'Registered in Hong Kong' },
     { icon: Boxes, label: 'Bulk and container loads' },
-    { icon: Ruler, label: 'Specifications agreed in writing' },
     { icon: FileText, label: 'Export documents prepared' },
     { icon: Timer, label: 'Quotes within 2 business days' },
 ];
@@ -55,10 +60,18 @@ const steps = [
     { title: 'Packing and shipment', text: 'Goods are checked, packed, documented and shipped to your port.' },
 ];
 
+/** Facts about Hong Kong itself (not claims about the company). */
+const hongKongFacts = [
+    { icon: Anchor, title: 'A free port', text: 'Hong Kong charges no customs duty on imported food commodities.' },
+    { icon: Ship, title: 'A major container hub', text: 'One of the busiest container ports in the world, on trade lanes across Asia and beyond.' },
+    { icon: Globe, title: 'An international business centre', text: 'Common-law contracts, English-language business and a freely convertible currency.' },
+];
+
 const checklist = ['Product and grade', 'Quantity (MT or containers)', 'Incoterm (FOB, CFR, CIF…)', 'Destination port', 'Packing and labelling', 'Delivery window'];
 
 export default function Home({ hero, stats, categories, featured, brands, offices, certificates, press }: Props) {
     const [lead, ...rest] = categories;
+    const site = useSite();
 
     return (
         <>
@@ -75,9 +88,9 @@ export default function Home({ hero, stats, categories, featured, brands, office
 
                 <div className="container-page flex flex-1 flex-col justify-end pb-8 pt-10 lg:justify-center lg:py-20">
                     <p className="mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-gold-300 ring-1 ring-white/15 lg:hidden">
-                        <span className="size-1.5 rounded-full bg-gold-400" aria-hidden /> Export · Import · Bulk supply
+                        <span className="size-1.5 rounded-full bg-gold-400" aria-hidden /> Hong Kong · Global bulk supply
                     </p>
-                    <p className="eyebrow eyebrow-dark mb-6 hidden lg:inline-flex">Export · Import · Bulk supply</p>
+                    <p className="eyebrow eyebrow-dark mb-6 hidden lg:inline-flex">Hong Kong · Export · Import · Bulk supply</p>
                     <h1 id="hero-title" className="max-w-4xl text-[2.6rem] font-extrabold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-[5rem]">
                         {hero.title}
                     </h1>
@@ -247,6 +260,63 @@ export default function Home({ hero, stats, categories, featured, brands, office
                     </ul>
                 </section>
             )}
+
+            {/* Based in Hong Kong */}
+            <section className="py-14 sm:py-20" aria-labelledby="hk-title">
+                <div className="container-page grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+                    <div className="relative overflow-hidden rounded-[var(--radius-card)] bg-forest-950 shadow-raised">
+                        <img src="/images/stock/hong-kong-port.jpg" alt="Hong Kong's Kwai Tsing container port at night" loading="lazy" decoding="async" className="aspect-[4/3] size-full object-cover" />
+                        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-forest-950/75 px-4 py-3 text-white sm:px-5">
+                            <p className="text-sm font-semibold">
+                                Hong Kong
+                                <span className="block text-xs font-normal text-white/70">22.29° N, 114.15° E</span>
+                            </p>
+                            <p className="text-right text-sm font-semibold">
+                                <LocalTime withDay />
+                                <span className="block text-xs font-normal text-white/70">{site.location.utcOffset}</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div>
+                        <SectionHeading
+                            id="hk-title"
+                            eyebrow="Based in Hong Kong"
+                            title="Trading from Asia's gateway port"
+                            intro={`${site.name} is registered and based in ${site.location.locality}, Hong Kong's traditional trading district. From here we source and ship for importers, distributors and food manufacturers around the world.`}
+                            className="sm:mb-8"
+                        />
+                        <ul className="space-y-4">
+                            {hongKongFacts.map(({ icon: Icon, title, text }) => (
+                                <li key={title} className="flex gap-4">
+                                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-forest-900 text-gold-400">
+                                        <Icon className="size-5" aria-hidden />
+                                    </span>
+                                    <span>
+                                        <span className="block font-bold text-forest-950">{title}</span>
+                                        <span className="block text-sm leading-relaxed text-muted">{text}</span>
+                                    </span>
+                                </li>
+                            ))}
+                        </ul>
+                        {site.address && (
+                            <div className="mt-8 flex flex-col gap-4 rounded-[var(--radius-card)] border border-line bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+                                <p className="flex gap-3 text-sm">
+                                    <MapPin className="mt-0.5 size-5 shrink-0 text-gold-700" aria-hidden />
+                                    <span>
+                                        <span className="block font-bold text-forest-950">Registered office</span>
+                                        <span className="block whitespace-pre-line leading-relaxed text-muted">{site.address}</span>
+                                    </span>
+                                </p>
+                                {site.location.mapUrl && (
+                                    <ButtonLink href={site.location.mapUrl} variant="secondary" className="shrink-0">
+                                        View on map
+                                    </ButtonLink>
+                                )}
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </section>
 
             {/* How a bulk order works */}
             <section className="border-y border-line bg-white py-14 sm:py-20" aria-labelledby="steps-title">

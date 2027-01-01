@@ -50,7 +50,14 @@ class SeoService
             'foundingDate' => $s['founded_year'] ?: null,
             'email' => $s['primary_email'] ?: null,
             'telephone' => $s['primary_phone'] ?: null,
-            'address' => filled($s['head_office_address']) ? ['@type' => 'PostalAddress', 'streetAddress' => $s['head_office_address']] : null,
+            'address' => filled($s['head_office_address']) ? [
+                '@type' => 'PostalAddress',
+                'streetAddress' => preg_replace('/\s*\R\s*/', ', ', trim(str_ireplace(config('sandara.region'), '', $s['head_office_address'])), -1),
+                'addressLocality' => config('sandara.locality'),
+                'addressRegion' => config('sandara.region'),
+                'addressCountry' => config('sandara.country_code'),
+            ] : null,
+            'areaServed' => 'Worldwide',
             'sameAs' => array_values(array_filter([$s['facebook_url'], $s['instagram_url'], $s['linkedin_url'], $s['x_url'], $s['youtube_url']])) ?: null,
         ], fn ($v) => $v !== null && $v !== '');
     }

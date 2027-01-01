@@ -416,6 +416,7 @@ interface FieldsProps {
 }
 
 function FormFields({ form, type, product, productGroups, sheet, text, only }: FieldsProps) {
+    const site = useSite();
     const {
         register,
         control,
@@ -526,7 +527,17 @@ function FormFields({ form, type, product, productGroups, sheet, text, only }: F
             <Controller
                 control={control}
                 name="preferred_time"
-                render={({ field }) => <ChipGroup label="Preferred time" optional options={TIMES} value={field.value} onChange={field.onChange} error={err('preferred_time')} />}
+                render={({ field }) => (
+                    <ChipGroup
+                        label="Preferred time"
+                        optional
+                        hint={`Hong Kong time (${site.location.utcOffset}). We call worldwide.`}
+                        options={TIMES}
+                        value={field.value}
+                        onChange={field.onChange}
+                        error={err('preferred_time')}
+                    />
+                )}
             />
         </>
     );

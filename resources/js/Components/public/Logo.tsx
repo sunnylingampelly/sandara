@@ -8,7 +8,7 @@ export function Logo({ light, className }: { light?: boolean; className?: string
             <img src="/images/sandara-mark.svg" alt="" width={36} height={36} className="size-9" />
             <span className="leading-none">
                 <span className={cn('block font-heading text-lg font-extrabold tracking-tight', light ? 'text-white' : 'text-forest-900')}>Sandara</span>
-                <span className={cn('mt-0.5 block whitespace-nowrap text-[0.68rem] font-semibold uppercase tracking-[0.12em]', light ? 'text-gold-300' : 'text-forest-600')}>Agro trade</span>
+                <span className={cn('mt-0.5 block whitespace-nowrap text-[0.68rem] font-semibold uppercase tracking-[0.12em]', light ? 'text-gold-300' : 'text-forest-600')}>Hong Kong</span>
             </span>
         </Link>
     );

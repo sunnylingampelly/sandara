@@ -91,7 +91,8 @@ npx tsc --noEmit
 The site runs with neutral placeholders so nothing unconfirmed is published. Empty sections stay out of the menus until they have content.
 
 - **Logo:** `public/images/sandara-mark.svg` is a placeholder.
-- **Contact details:** phone, email, WhatsApp, address, hours and social links. Enter them in Admin → Settings; each one appears only once it is filled in.
+- **Contact details:** phone, email, WhatsApp, hours and social links. Enter them in Admin → Settings; each one appears only once it is filled in.
+- **Company identity:** the registered name (San Dara Aung Company Limited) and the Hong Kong registered office (No. 5, 17/F, Strand 50, 50 Bonham Strand, Sheung Wan) come from the business registration certificate and are preset in Settings. The time zone and the location used for structured data are in `config/sandara.php`.
 - **Products:** the 28 seeded products in 5 categories are generic sample data (`CatalogSeeder`). Replace them with the real catalogue.
 - **Company content:** brands, team, certificates, achievements, offices, gallery photos and press releases all start empty.
 - **Copy:** the About page and homepage text are neutral drafts. Rewrite them in the admin.

@@ -20,4 +20,15 @@ return [
 
     /* Public enquiry form throttle: attempts per minute per IP. */
     'enquiry_rate_limit' => (int) env('ENQUIRY_RATE_LIMIT', 5),
+
+    /*
+    | Where the company is based. Used for the local-time clock, structured data
+    | for search engines and the "Based in" line on the About page.
+    */
+    'timezone' => 'Asia/Hong_Kong',
+    'timezone_label' => 'HKT',
+    'utc_offset' => 'UTC+8',
+    'locality' => 'Sheung Wan',
+    'region' => 'Hong Kong',
+    'country_code' => 'HK',
 ];

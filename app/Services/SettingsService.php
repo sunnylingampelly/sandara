@@ -13,6 +13,17 @@ class SettingsService
 {
     private const CACHE_KEY = 'site-settings';
 
+    /** Company details from the Hong Kong business registration certificate. */
+    public const LEGAL_NAME = 'San Dara Aung Company Limited';
+
+    public const ADDRESS = "No. 5, 17/F, Strand 50\n50 Bonham Strand, Sheung Wan\nHong Kong";
+
+    public const TAGLINE = 'Agricultural trading from Hong Kong';
+
+    public const HERO_SUBTITLE = 'From Hong Kong, Sandara sources, grades and ships grains, spices, nuts, seafood and packaged foods for importers, distributors and food manufacturers worldwide.';
+
+    public const DESCRIPTION = 'Sandara is a Hong Kong agricultural trading company. Browse grains, pulses, spices, nuts, seafood and processed foods, and request a quotation for international delivery.';
+
     /**
      * Definition of every setting: group => key => [label, type, default, help].
      *
@@ -23,8 +34,8 @@ class SettingsService
         return [
             'general' => [
                 'site_name' => ['label' => 'Site name', 'type' => 'text', 'default' => 'Sandara'],
-                'legal_name' => ['label' => 'Registered company name', 'type' => 'text', 'default' => 'Sandara'],
-                'tagline' => ['label' => 'Tagline', 'type' => 'text', 'default' => 'Agricultural trading and food supply'],
+                'legal_name' => ['label' => 'Registered company name', 'type' => 'text', 'default' => self::LEGAL_NAME],
+                'tagline' => ['label' => 'Tagline', 'type' => 'text', 'default' => self::TAGLINE],
                 'founded_year' => ['label' => 'Year founded', 'type' => 'text', 'default' => '', 'help' => 'Shown as "years in trade" on the homepage. Leave empty to hide.'],
             ],
             'contact' => [
@@ -32,7 +43,7 @@ class SettingsService
                 'primary_email' => ['label' => 'Main email address', 'type' => 'email', 'default' => ''],
                 'whatsapp_number' => ['label' => 'WhatsApp number', 'type' => 'text', 'default' => '', 'help' => 'Leave empty to hide all WhatsApp buttons. Only add a number the company has approved.'],
                 'business_hours' => ['label' => 'Business hours', 'type' => 'text', 'default' => ''],
-                'head_office_address' => ['label' => 'Office address', 'type' => 'textarea', 'default' => '', 'help' => 'Leave empty to hide the address.'],
+                'head_office_address' => ['label' => 'Registered office address', 'type' => 'textarea', 'default' => self::ADDRESS, 'help' => 'One line per row, as on the business registration certificate. Leave empty to hide the address.'],
             ],
             'social' => [
                 'facebook_url' => ['label' => 'Facebook', 'type' => 'url', 'default' => ''],
@@ -43,12 +54,12 @@ class SettingsService
             ],
             'homepage' => [
                 'hero_title' => ['label' => 'Hero heading', 'type' => 'text', 'default' => 'Agricultural commodities, supplied at scale'],
-                'hero_subtitle' => ['label' => 'Hero introduction', 'type' => 'textarea', 'default' => 'Sandara sources, grades and ships grains, spices, nuts, seafood and packaged foods for importers, distributors and food manufacturers.'],
+                'hero_subtitle' => ['label' => 'Hero introduction', 'type' => 'textarea', 'default' => self::HERO_SUBTITLE],
                 'hero_image' => ['label' => 'Hero photograph', 'type' => 'image', 'default' => '', 'help' => 'Use an authentic company photograph (warehouse, produce or team). Landscape, at least 1600px wide.'],
                 'stat_export_volume' => ['label' => 'Annual export volume (optional)', 'type' => 'text', 'default' => '', 'help' => 'Only publish a verified figure, e.g. "USD 20M+". Leave empty to hide.'],
             ],
             'seo' => [
-                'default_description' => ['label' => 'Default meta description', 'type' => 'textarea', 'default' => 'Sandara is an agricultural trading and food supply company. Browse grains, pulses, spices, nuts, seafood and processed foods, and request a quotation.'],
+                'default_description' => ['label' => 'Default meta description', 'type' => 'textarea', 'default' => self::DESCRIPTION],
                 'og_image' => ['label' => 'Default social sharing image', 'type' => 'image', 'default' => ''],
                 'google_site_verification' => ['label' => 'Google Search Console verification code', 'type' => 'text', 'default' => ''],
             ],

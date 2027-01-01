@@ -1,9 +1,11 @@
-import { ChevronRight, Clock, MessageSquareText, PhoneCall } from 'lucide-react';
+import { ChevronRight, Clock, MapPin, MessageSquareText, PhoneCall } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { OfficeCard } from '@/Components/public/Cards';
 import { ContactActions } from '@/Components/public/ContactActions';
 import { EnquiryForm, EnquirySheet } from '@/Components/public/EnquiryForm';
+import { LocalTime } from '@/Components/public/LocalTime';
 import { PageHeader } from '@/Components/public/PageHeader';
+import { ButtonLink } from '@/Components/ui/Button';
 import { Card } from '@/Components/ui/Misc';
 import { useSite } from '@/Hooks/useShared';
 import type { OfficeData } from '@/Types';
@@ -27,7 +29,7 @@ export default function Contact({ offices, initialType }: { offices: OfficeData[
 
     return (
         <>
-            <PageHeader title="Contact us" intro="Questions about products, partnerships or orders? Send a message or ask us to call you back." back="/" crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
+            <PageHeader title="Contact us" intro="Questions about products, partnerships or orders? Our Hong Kong team is here to help. Send a message or ask us to call you back." back="/" crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
             <div className="container-page grid gap-8 py-8 sm:py-12 lg:grid-cols-[1.3fr_1fr]">
                 {/* Phones and tablets: each option opens its form in a sheet */}
                 <ul className="divide-y divide-line overflow-hidden rounded-[var(--radius-card)] border border-line bg-white shadow-card lg:hidden">
@@ -70,19 +72,44 @@ export default function Contact({ offices, initialType }: { offices: OfficeData[
                     </div>
                 </Card>
                 <aside className="space-y-4">
-                    <Card className="p-5">
-                        <h2 className="text-base font-bold">Quick contact</h2>
+                    <Card className="overflow-hidden">
+                        <div className="relative">
+                            <img src="/images/stock/hong-kong-port.jpg" alt="" loading="lazy" className="h-32 w-full object-cover" />
+                            <span className="absolute inset-0 bg-forest-950/55" aria-hidden />
+                            <p className="absolute bottom-3 left-5 text-white">
+                                <span className="block text-xs font-bold uppercase tracking-[0.14em] text-gold-300">Hong Kong office</span>
+                                <span className="text-sm">
+                                    Local time <LocalTime withDay className="font-semibold" /> ({site.location.utcOffset})
+                                </span>
+                            </p>
+                        </div>
+                        <div className="p-5">
                         {site.address ? (
-                            <p className="mt-1 whitespace-pre-line text-sm text-muted">{site.address}</p>
+                            <>
+                                <p className="flex gap-3 text-sm">
+                                    <MapPin className="mt-0.5 size-5 shrink-0 text-gold-700" aria-hidden />
+                                    <span>
+                                        <span className="block font-bold text-forest-950">{site.legalName}</span>
+                                        <span className="block whitespace-pre-line leading-relaxed text-muted">{site.address}</span>
+                                    </span>
+                                </p>
+                                {site.location.mapUrl && (
+                                    <ButtonLink href={site.location.mapUrl} variant="secondary" full className="mt-4" icon={<MapPin className="size-5" aria-hidden />}>
+                                        Open in Google Maps
+                                    </ButtonLink>
+                                )}
+                            </>
                         ) : (
-                            <p className="mt-1 text-sm text-muted">Send the form and our sales team will reply within one to two business days.</p>
+                            <p className="text-sm text-muted">Send the form and our sales team will reply within one to two business days.</p>
                         )}
+                        <p className="mt-4 text-sm text-muted">We work with buyers in every time zone and reply within one to two business days.</p>
                         {(site.phone || site.email || site.whatsapp) && <ContactActions stacked className="mt-4" />}
                         {site.hours && (
                             <p className="mt-4 flex items-center gap-2 text-sm text-muted">
-                                <Clock className="size-4" aria-hidden /> {site.hours}
+                                <Clock className="size-4" aria-hidden /> {site.hours} (Hong Kong time)
                             </p>
                         )}
+                        </div>
                     </Card>
                 </aside>
             </div>

@@ -7,13 +7,14 @@ export function useShared<T extends object = object>() {
 
 const fallbackSite: Site = {
     name: 'Sandara',
-    legalName: 'Sandara',
-    tagline: 'Agricultural trading and food supply',
+    legalName: 'San Dara Aung Company Limited',
+    tagline: 'Agricultural trading from Hong Kong',
     phone: null,
     email: null,
     whatsapp: null,
     hours: null,
     address: null,
+    location: { timezone: 'Asia/Hong_Kong', timezoneLabel: 'HKT', utcOffset: 'UTC+8', locality: 'Sheung Wan', region: 'Hong Kong', mapUrl: null },
     social: {},
     logo: '/images/sandara-mark.svg',
     nav: { brands: [], categories: [], hidden: [] },

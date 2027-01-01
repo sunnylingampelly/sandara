@@ -9,6 +9,7 @@ interface ChipGroupProps {
     onChange: (value: string) => void;
     error?: string | null;
     optional?: boolean;
+    hint?: string;
     /** scroll: one swipeable row (good for short values); wrap: as many rows as needed. */
     layout?: 'scroll' | 'wrap';
     className?: string;
@@ -19,7 +20,7 @@ interface ChipGroupProps {
  * Native radio buttons underneath, so keyboards and screen readers work as usual.
  * Tapping the selected pill of an optional group clears it.
  */
-export function ChipGroup({ label, options, value, onChange, error, optional, layout = 'wrap', className }: ChipGroupProps) {
+export function ChipGroup({ label, options, value, onChange, error, optional, hint, layout = 'wrap', className }: ChipGroupProps) {
     const name = useId();
     return (
         <fieldset className={cn('min-w-0 space-y-2', className)} aria-invalid={Boolean(error) || undefined}>
@@ -53,6 +54,7 @@ export function ChipGroup({ label, options, value, onChange, error, optional, la
                     );
                 })}
             </div>
+            {hint && !error && <p className="text-sm text-muted">{hint}</p>}
             <FieldError message={error} />
         </fieldset>
     );

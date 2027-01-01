@@ -22,6 +22,14 @@ export interface Site {
     whatsapp: string | null;
     hours: string | null;
     address: string | null;
+    location: {
+        timezone: string;
+        timezoneLabel: string;
+        utcOffset: string;
+        locality: string;
+        region: string;
+        mapUrl: string | null;
+    };
     social: Partial<Record<'facebook' | 'instagram' | 'linkedin' | 'x' | 'youtube', string>>;
     logo: string;
     nav: { brands: NavLink[]; categories: NavLink[]; hidden: string[] };

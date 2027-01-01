@@ -1,7 +1,8 @@
 import { Link } from '@inertiajs/react';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { useSite } from '@/Hooks/useShared';
 import { displayPhone, telHref } from '@/Utils';
+import { LocalTime } from './LocalTime';
 import { Logo } from './Logo';
 import { moreLinks, visibleLinks } from './nav';
 import { SocialIcon, socialLabels } from './SocialIcon';
@@ -15,7 +16,7 @@ export function Footer() {
                 <div className="space-y-4">
                     <Logo light />
                     <p className="max-w-sm text-sm leading-relaxed">
-                        {site.legalName} sources and supplies agricultural products, spices, seafood and packaged foods for wholesale and food-business buyers.
+                        {site.name} is a Hong Kong trading company supplying agricultural products, spices, seafood and packaged foods to wholesale and food-business buyers worldwide.
                     </p>
                     {Object.keys(site.social).length > 0 && (
                         <ul className="flex flex-wrap gap-2" aria-label="Social media">
@@ -63,16 +64,28 @@ export function Footer() {
                     </ul>
                 </div>
 
-                {(site.address || site.phone || site.email) && (
                 <div>
-                    <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-gold-300">Contact</h2>
+                    <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-gold-300">Hong Kong office</h2>
                     <ul className="space-y-3 text-sm">
                         {site.address && (
                             <li className="flex gap-3">
                                 <MapPin className="mt-0.5 size-5 shrink-0 text-gold-300" aria-hidden />
-                                <span className="leading-relaxed">{site.address}</span>
+                                <span>
+                                    <span className="block whitespace-pre-line leading-relaxed">{site.address}</span>
+                                    {site.location.mapUrl && (
+                                        <a href={site.location.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-10 items-center font-semibold text-gold-300 hover:text-white">
+                                            View on map
+                                        </a>
+                                    )}
+                                </span>
                             </li>
                         )}
+                        <li className="flex items-center gap-3">
+                            <Clock className="size-5 shrink-0 text-gold-300" aria-hidden />
+                            <span>
+                                Local time <LocalTime className="font-semibold text-white" /> <span className="text-white/60">({site.location.utcOffset})</span>
+                            </span>
+                        </li>
                         {site.phone && (
                             <li>
                                 <a href={telHref(site.phone)} className="flex min-h-10 items-center gap-3 hover:text-white">
@@ -91,12 +104,11 @@ export function Footer() {
                         )}
                     </ul>
                 </div>
-                )}
             </div>
             <div className="border-t border-white/10">
                 <div className="container-page flex flex-col gap-3 py-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
                     <p>
-                        © {site.year} {site.legalName}. All rights reserved.
+                        © {site.year} {site.legalName}. Registered in Hong Kong. All rights reserved.
                     </p>
                     <ul className="flex flex-wrap gap-x-4 gap-y-1">
                         {visibleLinks(

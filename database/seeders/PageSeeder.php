@@ -16,11 +16,11 @@ class PageSeeder extends Seeder
         $pages = [
             'about' => [
                 'title' => 'About Sandara',
-                'summary' => 'Sandara is an agricultural trading and food supply company serving wholesale buyers, distributors and food businesses.',
+                'summary' => 'Sandara is a Hong Kong agricultural trading and food supply company serving wholesale buyers, distributors and food businesses around the world.',
                 'body' => <<<'MD'
 ## Who we are
 
-Sandara connects growers, processors and food businesses with the buyers who need reliable supply. We work with importers, wholesalers, distributors and manufacturers who value consistent quality and clear communication.
+Sandara (San Dara Aung Company Limited) is a trading company registered in Hong Kong, with its office in Sheung Wan. We connect growers, processors and food businesses with the buyers who need reliable supply, and work with importers, wholesalers, distributors and manufacturers who value consistent quality and clear communication.
 
 ## What we do
 
