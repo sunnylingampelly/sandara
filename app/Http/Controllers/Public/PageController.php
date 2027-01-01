@@ -101,8 +101,11 @@ class PageController extends Controller
     }
 
 
-    public function legal(string $slug): Response
+    /** Legal pages and pages added in the admin; about and brand guidelines have their own routes. */
+    public function show(string $slug): Response
     {
+        abort_if(in_array($slug, ['about', 'brand-guidelines'], true) || in_array($slug, Page::RESERVED_SLUGS, true), 404);
+
         return $this->simple($slug, 'Public/Legal');
     }
 

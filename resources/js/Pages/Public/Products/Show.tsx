@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { ArrowLeft, ArrowRight, Expand, MessageSquareText, Phone } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ProductCard } from '@/Components/public/Cards';
 import { ContactActions } from '@/Components/public/ContactActions';
 import { EnquiryForm } from '@/Components/public/EnquiryForm';
@@ -23,7 +23,17 @@ export default function ProductShow({ product, related }: Props) {
     const [active, setActive] = useState(0);
     const [viewer, setViewer] = useState<number | null>(null);
     const track = useRef<HTMLDivElement>(null);
+    const [formInView, setFormInView] = useState(false);
     const images = product.images;
+
+    // The sticky "Enquire now" bar is pointless (and covers fields) once the form is on screen.
+    useEffect(() => {
+        const form = document.getElementById('enquire');
+        if (!form || !('IntersectionObserver' in window)) return;
+        const observer = new IntersectionObserver(([entry]) => setFormInView(entry.isIntersecting), { rootMargin: '0px 0px -30% 0px' });
+        observer.observe(form);
+        return () => observer.disconnect();
+    }, [product.id]);
     const icon = product.category?.icon ?? null;
 
     const facts = [
@@ -203,7 +213,13 @@ export default function ProductShow({ product, related }: Props) {
             )}
 
             {/* Sticky mobile enquiry bar, above the bottom tab bar */}
-            <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 border-t border-line bg-white/95 px-4 py-2.5 backdrop-blur sm:hidden">
+            <div
+                className={cn(
+                    'fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 border-t border-line bg-white/95 px-4 py-2.5 backdrop-blur transition-all duration-200 typing:hidden sm:hidden',
+                    formInView && 'pointer-events-none translate-y-4 opacity-0',
+                )}
+                inert={formInView}
+            >
                 <div className="flex gap-2">
                     {site.phone && (
                         <ButtonLink href={telHref(site.phone)} variant="secondary" className="w-14 shrink-0 px-0" aria-label="Call Sandara">

@@ -23,7 +23,7 @@ export function BottomNav() {
     const active = (href: string) => (href === '/more' ? moreSection.some((h) => isActive(url, h)) : isActive(url, href));
 
     return (
-        <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-safe backdrop-blur lg:hidden">
+        <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-safe backdrop-blur transition-transform duration-200 typing:pointer-events-none typing:translate-y-full lg:hidden">
             <ul className="mx-auto grid h-16 max-w-xl grid-cols-5">
                 {tabs.map(({ label, href, icon: Icon }) => {
                     const on = active(href);

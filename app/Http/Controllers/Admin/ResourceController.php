@@ -197,12 +197,16 @@ abstract class ResourceController extends Controller
             foreach ($this->fields($record) as $field) {
                 if (in_array($field['type'], ['image', 'file'], true)) {
                     $paths[] = $record->{$field['name']};
+                } elseif ($field['type'] === 'attachments') {
+                    array_push($paths, ...array_column((array) ($record->{$field['name']} ?? []), 'path'));
                 }
             }
         }
 
         DB::transaction(fn () => $record->delete());
-        array_map(fn ($p) => $this->media->delete($p), $paths);
+        array_map(fn ($p) => $this->media->delete($p), array_filter($paths));
+        cache()->forget('site-nav');
+        cache()->forget('sitemap.xml');
 
         return redirect("/admin/{$this->slug}")->with('success', "{$this->singular} deleted.");
     }

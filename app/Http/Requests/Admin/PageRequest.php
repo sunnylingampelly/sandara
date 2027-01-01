@@ -17,7 +17,8 @@ class PageRequest extends ContentRequest
             // System page slugs are fixed because the public routes depend on them.
             'slug' => $page?->isSystem()
                 ? ['required', Rule::in([$page->slug])]
-                : ['required', 'string', 'max:190', 'alpha_dash', Rule::unique('pages', 'slug')->ignore($this->recordId())],
+                : ['required', 'string', 'max:190', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/', Rule::notIn(Page::RESERVED_SLUGS),
+                    Rule::unique('pages', 'slug')->ignore($this->recordId())],
             'summary' => ['nullable', 'string', 'max:500'],
             'body' => ['nullable', 'string', 'max:100000'],
             'is_published' => ['boolean'],
@@ -28,6 +29,15 @@ class PageRequest extends ContentRequest
             'attachments_new' => ['nullable', 'array', 'max:10'],
             'attachments_new.*' => $this->document(),
             ...$this->seoRules(),
+        ];
+    }
+
+    /** @return array<string, string> */
+    public function messages(): array
+    {
+        return [
+            'slug.regex' => 'Use lowercase letters, numbers and hyphens only, e.g. shipping-terms.',
+            'slug.not_in' => 'This address is already used by the website. Please choose another.',
         ];
     }
 }

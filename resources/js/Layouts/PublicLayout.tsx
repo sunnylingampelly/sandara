@@ -5,10 +5,12 @@ import { Header } from '@/Components/public/Header';
 import { Flash } from '@/Components/ui/Flash';
 import { Seo } from '@/Components/ui/Seo';
 import { useShared } from '@/Hooks/useShared';
+import { useTypingMode } from '@/Hooks/useTypingMode';
 import type { Seo as SeoData } from '@/Types';
 
 export default function PublicLayout({ children }: { children: ReactNode }) {
     const { seo } = useShared<{ seo?: SeoData }>();
+    useTypingMode();
 
     return (
         <div className="flex min-h-dvh flex-col">

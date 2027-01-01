@@ -32,7 +32,6 @@ Route::controller(Public\PageController::class)->group(function () {
     Route::get('/brand-guidelines', 'brandGuidelines')->name('brand-guidelines');
     Route::get('/more', 'more')->name('more');
     Route::get('/credits', 'credits')->name('credits');
-    Route::get('/{slug}', 'legal')->whereIn('slug', ['privacy-policy', 'terms-and-conditions', 'cookie-policy'])->name('legal');
 });
 
 Route::get('/press-releases', [Public\PressReleaseController::class, 'index'])->name('press.index');
@@ -99,3 +98,9 @@ Route::prefix('admin')->group(function () {
         }
     });
 });
+
+// Legal pages and any extra pages created in the admin (e.g. /shipping-terms).
+// Registered last so every other route wins.
+Route::get('/{slug}', [Public\PageController::class, 'show'])
+    ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')
+    ->name('pages.show');

@@ -33,6 +33,14 @@ function Group({ title, items }: { title: string; items: { label: string; href: 
 /** Mobile "More" tab: every secondary page in an app-style list. */
 export default function More() {
     const site = useSite();
+    const legal = visibleLinks(
+        [
+            { label: 'Privacy policy', href: '/privacy-policy', icon: ShieldCheck },
+            { label: 'Terms and conditions', href: '/terms-and-conditions', icon: FileText },
+            { label: 'Cookie policy', href: '/cookie-policy', icon: Cookie },
+        ],
+        site.nav.hidden,
+    );
     return (
         <div className="container-page max-w-2xl space-y-6 py-6">
             <h1 className="text-[1.75rem] font-extrabold">More</h1>
@@ -65,14 +73,7 @@ export default function More() {
                     ))}
                 </ul>
             )}
-            <Group
-                title="Legal"
-                items={[
-                    { label: 'Privacy policy', href: '/privacy-policy', icon: ShieldCheck },
-                    { label: 'Terms and conditions', href: '/terms-and-conditions', icon: FileText },
-                    { label: 'Cookie policy', href: '/cookie-policy', icon: Cookie },
-                ]}
-            />
+            {legal.length > 0 && <Group title="Legal" items={legal} />}
         </div>
     );
 }

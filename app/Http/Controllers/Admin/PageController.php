@@ -21,7 +21,7 @@ class PageController extends ResourceController
 
     protected string $plural = 'Pages';
 
-    protected string $description = 'About, legal and brand guideline page content.';
+    protected string $description = 'About, legal and brand guideline pages, plus any extra pages you add. Deleting a page also removes its links from the website.';
 
     protected array $searchable = ['title', 'slug'];
 
@@ -53,7 +53,7 @@ class PageController extends ResourceController
 
         return [
             Field::make('title', 'Title', 'text', ['required' => true, 'width' => 'half']),
-            Field::make('slug', 'Address', 'slug', ['required' => true, 'width' => 'half', 'source' => 'title', 'prefix' => '/', 'readonly' => $system, 'help' => $system ? 'Fixed: the website links to this page.' : null]),
+            Field::make('slug', 'Address', 'slug', ['required' => true, 'width' => 'half', 'source' => 'title', 'prefix' => '/', 'readonly' => $system, 'help' => $system ? 'Fixed: the website menus link to this address.' : 'Lowercase letters, numbers and hyphens.']),
             Field::make('summary', 'Introduction', 'textarea', ['maxLength' => 500]),
             Field::make('body', 'Content', 'markdown', ['rows' => 20]),
             Field::make('attachments', 'Downloads', 'attachments', ['section' => 'Downloads', 'help' => 'PDF or image files visitors can download, such as brand guideline documents.', 'items' => $record ? array_values(array_map(fn ($a) => [...$a, 'url' => $this->media->url($a['path'] ?? null)], $record->attachments ?? [])) : []]),

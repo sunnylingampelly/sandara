@@ -25,6 +25,7 @@ class EnquiryTest extends TestCase
             'phone' => '+91 98765 43210',
             'company' => 'Sharma Traders',
             'country' => 'India',
+            'product_name' => 'Turmeric finger',
             'quantity' => '20',
             'unit' => 'MT',
             'message' => 'Please quote CIF Chennai.',
@@ -55,18 +56,50 @@ class EnquiryTest extends TestCase
         Notification::assertSentTo($enquiry, EnquiryReceivedConfirmation::class);
     }
 
-    public function test_callback_requires_a_phone_number_and_consent(): void
+    public function test_callback_requires_a_phone_number(): void
     {
-        $this->post('/enquiries', $this->payload(['type' => 'callback', 'phone' => '', 'consent' => false]))
-            ->assertSessionHasErrors(['phone', 'consent']);
+        $this->post('/enquiries', $this->payload(['type' => 'callback', 'phone' => '']))
+            ->assertSessionHasErrors(['phone']);
 
         $this->assertDatabaseCount('enquiries', 0);
+    }
+
+    public function test_sending_the_form_records_consent_without_a_checkbox(): void
+    {
+        Notification::fake();
+        $product = Product::factory()->create();
+
+        $this->post('/enquiries', $this->payload(['product_id' => $product->id, 'consent' => null]))->assertSessionHasNoErrors();
+
+        $this->assertTrue(Enquiry::query()->sole()->consent);
     }
 
     public function test_contact_message_requires_a_message_and_valid_email(): void
     {
         $this->post('/enquiries', $this->payload(['type' => 'contact', 'message' => '', 'email' => 'not-an-email']))
             ->assertSessionHasErrors(['message', 'email']);
+        $this->post('/enquiries', $this->payload(['type' => 'contact', 'message' => 'Hi']))
+            ->assertSessionHasErrors(['message']);
+    }
+
+    public function test_quote_requires_a_product(): void
+    {
+        $this->post('/enquiries', $this->payload(['type' => 'quote', 'product_name' => '']))
+            ->assertSessionHasErrors(['product_name']);
+    }
+
+    public function test_fields_are_validated_like_the_form_does(): void
+    {
+        $this->post('/enquiries', $this->payload([
+            'name' => '12',
+            'email' => 'buyer@example',
+            'phone' => '+1 23',
+            'quantity' => 'lots',
+            'product_name' => '',
+        ]))->assertSessionHasErrors(['name', 'email', 'phone', 'quantity', 'product_name']);
+
+        $this->post('/enquiries', $this->payload(['phone' => '+852 1234 5678 9012 3456']))->assertSessionHasErrors('phone');
+        $this->assertDatabaseCount('enquiries', 0);
     }
 
     public function test_hidden_products_cannot_be_enquired_about(): void

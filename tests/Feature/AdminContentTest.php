@@ -110,14 +110,55 @@ class AdminContentTest extends TestCase
         $this->assertModelExists($product->category);
     }
 
-    public function test_system_pages_keep_their_address_and_cannot_be_deleted(): void
+    public function test_system_pages_keep_their_address_but_can_be_deleted(): void
     {
         $page = Page::query()->create(['slug' => 'about', 'title' => 'About', 'body' => 'Hello']);
+        Page::query()->create(['slug' => 'privacy-policy', 'title' => 'Privacy', 'body' => 'Text']);
 
         $this->put("/admin/pages/{$page->id}", ['title' => 'About us', 'slug' => 'about-us'])->assertSessionHasErrors('slug');
-        $this->put("/admin/pages/{$page->id}", ['title' => 'About us', 'slug' => 'about', 'body' => '## Story'])->assertSessionHasNoErrors();
-        $this->delete("/admin/pages/{$page->id}")->assertForbidden();
+        $this->put("/admin/pages/{$page->id}", ['title' => 'About us', 'slug' => 'about', 'body' => '## Story', 'is_published' => true])->assertSessionHasNoErrors();
         $this->assertSame('About us', $page->fresh()->title);
+
+        $this->get('/')->assertInertia(fn (Assert $p) => $p->where('site.nav.hidden', fn ($h) => ! collect($h)->contains('/about')));
+
+        $this->delete("/admin/pages/{$page->id}")->assertRedirect('/admin/pages');
+        $this->assertModelMissing($page);
+
+        // The deleted page's address is gone and the menus stop linking to it.
+        $this->get('/about')->assertNotFound();
+        $this->get('/')->assertInertia(fn (Assert $p) => $p->where('site.nav.hidden', fn ($h) => collect($h)->contains('/about')
+            && collect($h)->contains('/cookie-policy')
+            && ! collect($h)->contains('/privacy-policy')));
+        $this->get('/sitemap.xml')->assertDontSee('/about</loc>', false)->assertSee('/privacy-policy</loc>', false);
+    }
+
+    public function test_deleting_a_page_removes_its_downloads(): void
+    {
+        Storage::disk('public')->put('media/documents/terms.pdf', 'pdf');
+        $page = Page::query()->create(['slug' => 'shipping-terms', 'title' => 'Shipping terms', 'attachments' => [['path' => 'media/documents/terms.pdf', 'label' => 'Terms']]]);
+
+        $this->delete("/admin/pages/{$page->id}")->assertRedirect('/admin/pages');
+
+        Storage::disk('public')->assertMissing('media/documents/terms.pdf');
+    }
+
+    public function test_custom_pages_get_a_public_address(): void
+    {
+        $this->post('/admin/pages', ['title' => 'Shipping terms', 'slug' => 'shipping-terms', 'body' => 'FOB and CIF.', 'is_published' => true])
+            ->assertSessionHasNoErrors();
+
+        $this->get('/shipping-terms')->assertOk()->assertInertia(fn (Assert $p) => $p->component('Public/Legal')->where('page.title', 'Shipping terms'));
+        $this->get('/sitemap.xml')->assertSee('/shipping-terms</loc>', false);
+
+        Page::query()->where('slug', 'shipping-terms')->update(['is_published' => false]);
+        $this->get('/shipping-terms')->assertNotFound();
+    }
+
+    public function test_custom_pages_cannot_take_addresses_the_site_uses(): void
+    {
+        $this->post('/admin/pages', ['title' => 'Products', 'slug' => 'products'])->assertSessionHasErrors('slug');
+        $this->post('/admin/pages', ['title' => 'Bad', 'slug' => 'Bad_Slug'])->assertSessionHasErrors('slug');
+        $this->assertDatabaseCount('pages', 0);
     }
 
     public function test_markdown_is_rendered_safely_on_the_public_site(): void

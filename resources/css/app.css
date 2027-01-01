@@ -1,4 +1,7 @@
 @import 'tailwindcss';
+
+/* Set on <html> by useTypingMode while a text field has focus (phone keyboard open). */
+@custom-variant typing (&:where([data-typing], [data-typing] *));
 @plugin '@tailwindcss/typography';
 
 @source '../views';

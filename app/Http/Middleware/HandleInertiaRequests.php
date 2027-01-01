@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\Certificate;
 use App\Models\GalleryItem;
 use App\Models\Office;
+use App\Models\Page;
 use App\Models\PressRelease;
 use App\Models\TeamMember;
 use App\Services\MediaService;
@@ -65,7 +66,7 @@ class HandleInertiaRequests extends Middleware
             'categories' => Category::query()->active()->ordered()->get(['id', 'name', 'slug', 'icon'])
                 ->map->only(['name', 'slug', 'icon'])->values()->all(),
             // Sections with nothing published yet are left out of the menus until content is added.
-            'hidden' => array_keys(array_filter([
+            'hidden' => [...array_keys(array_filter([
                 '/brands' => ! Brand::query()->active()->exists(),
                 '/gallery' => ! GalleryItem::query()->active()->exists(),
                 '/team' => ! TeamMember::query()->active()->exists(),
@@ -74,6 +75,8 @@ class HandleInertiaRequests extends Middleware
                 '/global-presence' => ! Office::query()->active()->exists(),
                 '/press-releases' => ! PressRelease::query()->published()->exists(),
             ])),
+            // Plus any built-in page (about, legal, brand guidelines) that was deleted or unpublished.
+            ...$this->missingSystemPages()],
         ]);
 
         return [
@@ -96,5 +99,13 @@ class HandleInertiaRequests extends Middleware
             'nav' => $nav,
             'year' => (int) date('Y'),
         ];
+    }
+
+    /** @return list<string> Hrefs of built-in pages that are not currently published. */
+    private function missingSystemPages(): array
+    {
+        $published = Page::query()->where('is_published', true)->whereIn('slug', Page::SYSTEM_SLUGS)->pluck('slug')->all();
+
+        return array_values(array_map(fn ($slug) => '/'.$slug, array_diff(Page::SYSTEM_SLUGS, $published)));
     }
 }

@@ -12,13 +12,14 @@ interface Props {
     onChange: (name: string, productId: number | null) => void;
     invalid?: boolean;
     describedBy?: string;
+    onBlur?: () => void;
 }
 
 /**
  * Accessible combobox: suggests catalogue products as the buyer types, but also accepts
  * free text for items not listed on the website.
  */
-export function ProductPicker({ id, value, productId, onChange, invalid, describedBy }: Props) {
+export function ProductPicker({ id, value, productId, onChange, invalid, describedBy, onBlur }: Props) {
     const listId = useId();
     const [open, setOpen] = useState(false);
     const [active, setActive] = useState(-1);
@@ -88,7 +89,12 @@ export function ProductPicker({ id, value, productId, onChange, invalid, describ
                     setOpen(true);
                 }}
                 onFocus={() => setOpen(true)}
-                onBlur={() => window.setTimeout(() => setOpen(false), 150)}
+                onBlur={() =>
+                    window.setTimeout(() => {
+                        setOpen(false);
+                        onBlur?.();
+                    }, 150)
+                }
                 onKeyDown={onKeyDown}
                 className={cn(controlClasses, 'pr-10')}
             />

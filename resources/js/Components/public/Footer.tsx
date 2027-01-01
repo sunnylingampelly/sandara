@@ -99,13 +99,16 @@ export function Footer() {
                         © {site.year} {site.legalName}. All rights reserved.
                     </p>
                     <ul className="flex flex-wrap gap-x-4 gap-y-1">
-                        {[
-                            ['Privacy policy', '/privacy-policy'],
-                            ['Terms and conditions', '/terms-and-conditions'],
-                            ['Cookie policy', '/cookie-policy'],
-                            ['Sitemap', '/sitemap.xml'],
-                            ['Photo credits', '/credits'],
-                        ].map(([label, href]) => (
+                        {visibleLinks(
+                            [
+                                { label: 'Privacy policy', href: '/privacy-policy' },
+                                { label: 'Terms and conditions', href: '/terms-and-conditions' },
+                                { label: 'Cookie policy', href: '/cookie-policy' },
+                                { label: 'Sitemap', href: '/sitemap.xml' },
+                                { label: 'Photo credits', href: '/credits' },
+                            ],
+                            site.nav.hidden,
+                        ).map(({ label, href }) => (
                             <li key={href}>
                                 {href.endsWith('.xml') ? (
                                     <a href={href} className="inline-flex min-h-11 items-center hover:text-white">

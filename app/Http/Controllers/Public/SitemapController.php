@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\Brand;
 use App\Models\Category;
+use App\Models\Page;
 use App\Models\PressRelease;
 use App\Models\Product;
 use Illuminate\Http\Response;
@@ -19,7 +20,14 @@ class SitemapController extends Controller
                 '/achievements', '/global-presence', '/press-releases', '/brand-guidelines',
                 '/privacy-policy', '/terms-and-conditions', '/cookie-policy'];
 
+            // Built-in pages only appear while they exist and are published.
+            $pages = Page::query()->where('is_published', true)->get(['slug', 'updated_at'])->keyBy('slug');
+            $static = array_values(array_filter($static, fn ($p) => ! in_array(ltrim($p, '/'), Page::SYSTEM_SLUGS, true) || $pages->has(ltrim($p, '/'))));
+
             $urls = array_map(fn ($p) => ['loc' => url($p), 'lastmod' => null], $static);
+            foreach ($pages->reject(fn ($p) => in_array($p->slug, Page::SYSTEM_SLUGS, true)) as $page) {
+                $urls[] = ['loc' => url('/'.$page->slug), 'lastmod' => $page->updated_at];
+            }
             foreach (Category::query()->active()->get(['slug', 'updated_at']) as $c) {
                 $urls[] = ['loc' => url('/products/category/'.$c->slug), 'lastmod' => $c->updated_at];
             }

@@ -3,19 +3,21 @@ import { forwardRef, type InputHTMLAttributes, type ReactNode, type SelectHTMLAt
 import { cn } from '@/Utils';
 
 export const controlClasses =
-    'block w-full min-h-12 rounded-xl border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-muted/70 transition-colors focus:border-forest-500 focus:outline-none focus:ring-3 focus:ring-forest-100 disabled:bg-cream-200 aria-[invalid=true]:border-danger aria-[invalid=true]:ring-danger-50';
+    'block w-full min-h-12 scroll-mt-28 scroll-mb-6 rounded-xl border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-muted/70 transition-colors focus:border-forest-500 focus:outline-none focus:ring-3 focus:ring-forest-100 disabled:bg-cream-200 aria-[invalid=true]:border-danger aria-[invalid=true]:ring-danger-50';
 
 interface FieldProps {
     label: ReactNode;
     error?: string | null;
     hint?: ReactNode;
     required?: boolean;
+    /** Show "(optional)" after the label instead of marking required fields with an asterisk. */
+    markOptional?: boolean;
     className?: string;
     children: (props: { id: string; 'aria-invalid': boolean; 'aria-describedby'?: string; required?: boolean }) => ReactNode;
 }
 
 /** Label + control + hint + error, wired up for screen readers. */
-export function Field({ label, error, hint, required, className, children }: FieldProps) {
+export function Field({ label, error, hint, required, markOptional, className, children }: FieldProps) {
     const id = useId();
     const hintId = hint ? `${id}-hint` : undefined;
     const errorId = error ? `${id}-error` : undefined;
@@ -23,11 +25,12 @@ export function Field({ label, error, hint, required, className, children }: Fie
         <div className={cn('space-y-1.5', className)}>
             <label htmlFor={id} className="block text-sm font-semibold text-forest-950">
                 {label}
-                {required && (
+                {required && !markOptional && (
                     <span className="ml-0.5 text-danger" aria-hidden>
                         *
                     </span>
                 )}
+                {markOptional && !required && <span className="ml-1 font-normal text-muted">(optional)</span>}
             </label>
             {children({ id, 'aria-invalid': Boolean(error), 'aria-describedby': [hintId, errorId].filter(Boolean).join(' ') || undefined, required })}
             {hint && !error && (
