@@ -1,0 +1,144 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@source '../views';
+@source '../js';
+
+@theme {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-heading: 'Manrope Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+    /* Brand palette — reconcile with the approved Sandara identity before launch. */
+    --color-forest-50: #eef5f0;
+    --color-forest-100: #d8e8dd;
+    --color-forest-200: #b4d3bf;
+    --color-forest-300: #86b79a;
+    --color-forest-500: #40916c;
+    --color-forest-600: #2d6a4f;
+    --color-forest-700: #245a43;
+    --color-forest-800: #1f4d3a;
+    --color-forest-900: #1b4332;
+    --color-forest-950: #10291f;
+
+    --color-gold-50: #fcf7ea;
+    --color-gold-100: #f7ecd0;
+    --color-gold-300: #e6c87e;
+    --color-gold-400: #d4a843;
+    --color-gold-500: #c2952f;
+    --color-gold-700: #8a6516;
+
+    --color-cream: #f8f7f2;
+    --color-cream-200: #efede3;
+    --color-ink: #24332b;
+    --color-muted: #647067;
+    --color-line: #e2e8e0;
+    --color-danger: #b42318;
+    --color-danger-50: #fef3f2;
+
+    --radius-card: 14px;
+    --shadow-card: 0 1px 2px rgb(16 41 31 / 0.05), 0 2px 8px rgb(16 41 31 / 0.04);
+    --shadow-raised: 0 4px 24px rgb(16 41 31 / 0.10);
+
+    --animate-sheet-up: sheet-up 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    --animate-fade-in: fade-in 180ms ease-out;
+    --animate-hero-zoom: hero-zoom 16s ease-out both;
+
+    @keyframes hero-zoom {
+        from { transform: scale(1.08); }
+        to { transform: scale(1); }
+    }
+    @keyframes sheet-up {
+        from { transform: translateY(24px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+}
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+        text-size-adjust: 100%;
+        scroll-padding-top: 5rem;
+    }
+    body {
+        @apply bg-cream font-sans text-base text-ink;
+        overflow-x: hidden;
+    }
+    h1, h2, h3, h4 {
+        @apply font-heading text-forest-950;
+        letter-spacing: -0.01em;
+    }
+    :focus-visible {
+        outline: 3px solid var(--color-gold-400);
+        outline-offset: 2px;
+        border-radius: 6px;
+    }
+    ::selection {
+        @apply bg-gold-100 text-forest-950;
+    }
+    input, select, textarea, button {
+        font: inherit;
+    }
+}
+
+@utility container-page {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+    @media (width >= 40rem) { padding-inline: 1.5rem; }
+    @media (width >= 64rem) { padding-inline: 2rem; }
+}
+
+@utility pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility pt-safe {
+    padding-top: env(safe-area-inset-top);
+}
+
+@utility no-scrollbar {
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Small uppercase gold label above headings. */
+@utility eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--eyebrow-color, var(--color-gold-700));
+    &::before {
+        content: '';
+        width: 1.75rem;
+        height: 2px;
+        background: currentColor;
+    }
+}
+
+/* Subtle dot texture for dark panels (a repeating pattern, not a colour gradient). */
+@utility bg-dots {
+    background-image: radial-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    background-size: 18px 18px;
+}
+
+/* Use with .eyebrow on dark backgrounds. */
+@utility eyebrow-dark {
+    --eyebrow-color: var(--color-gold-400);
+}

@@ -1,0 +1,10 @@
+{
+    "name": "Sandara",
+    "short_name": "Sandara",
+    "description": "Agricultural trading and food supply",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#F8F7F2",
+    "theme_color": "#10291f",
+    "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

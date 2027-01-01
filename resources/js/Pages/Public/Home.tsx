@@ -1,0 +1,409 @@
+import { Link } from '@inertiajs/react';
+import {
+    ArrowRight,
+    BadgeCheck,
+    Boxes,
+    ClipboardCheck,
+    FileText,
+    Handshake,
+    MessageSquareText,
+    PackageCheck,
+    Ruler,
+    Scale,
+    Search,
+    Ship,
+    Timer,
+} from 'lucide-react';
+import { BrandCard, CategoryTile, PressCard, ProductCard } from '@/Components/public/Cards';
+import { ContactActions } from '@/Components/public/ContactActions';
+import { SectionHeading } from '@/Components/public/PageHeader';
+import { ButtonLink } from '@/Components/ui/Button';
+import { CategoryIcon } from '@/Components/ui/Media';
+import { cn } from '@/Utils';
+import type { BrandCardData, CategoryData, OfficeData, PressCardData, ProductCardData } from '@/Types';
+
+interface Props {
+    hero: { title: string; subtitle: string; image: string | null; customImage: boolean };
+    stats: { value: string; label: string }[];
+    categories: CategoryData[];
+    featured: ProductCardData[];
+    brands: BrandCardData[];
+    offices: OfficeData[];
+    certificates: { id: number; title: string; country: string | null; type: string }[];
+    press: PressCardData[];
+}
+
+/** Short promises shown along the bottom of the hero. Draft copy: confirm each with Sandara before launch. */
+const assurances = [
+    { icon: Boxes, label: 'Bulk and container loads' },
+    { icon: Ruler, label: 'Specifications agreed in writing' },
+    { icon: FileText, label: 'Export documents prepared' },
+    { icon: Timer, label: 'Quotes within 2 business days' },
+];
+
+const volumeReasons = [
+    { icon: Scale, title: 'Volumes that scale', text: 'From trial orders to full container loads and recurring monthly supply.' },
+    { icon: ClipboardCheck, title: 'Consistent quality', text: 'Grade, size and moisture agreed up front and checked before packing.' },
+    { icon: PackageCheck, title: 'Packing to your spec', text: 'Bags, bulk bags or cartons, with your labelling and marks on request.' },
+    { icon: Handshake, title: 'One accountable team', text: 'A single contact from quotation through shipment and after-sales.' },
+];
+
+const steps = [
+    { title: 'Share your requirements', text: 'Product, grade, quantity, destination port and delivery window.' },
+    { title: 'Receive a quotation', text: 'Price, packing, lead time and payment terms, confirmed in writing.' },
+    { title: 'Confirm the order', text: 'Specifications and samples agreed, then the contract is signed.' },
+    { title: 'Packing and shipment', text: 'Goods are checked, packed, documented and shipped to your port.' },
+];
+
+const checklist = ['Product and grade', 'Quantity (MT or containers)', 'Incoterm (FOB, CFR, CIF…)', 'Destination port', 'Packing and labelling', 'Delivery window'];
+
+export default function Home({ hero, stats, categories, featured, brands, offices, certificates, press }: Props) {
+    const [lead, ...rest] = categories;
+
+    return (
+        <>
+            {/* Hero: fills the screen (between the app bars on phones) */}
+            <section
+                className="relative isolate flex min-h-[calc(100svh-8rem)] flex-col overflow-hidden bg-forest-950 text-white lg:min-h-[calc(100svh-4.5rem)]"
+                aria-labelledby="hero-title"
+            >
+                {hero.image && (
+                    <img src={hero.image} alt="" className="absolute inset-0 -z-10 size-full object-cover object-[78%_center] motion-safe:animate-hero-zoom lg:object-center" fetchPriority="high" decoding="async" />
+                )}
+                <div className="absolute inset-0 -z-10 bg-forest-950/70" aria-hidden />
+                <div className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-forest-950/50 lg:hidden" aria-hidden />
+
+                <div className="container-page flex flex-1 flex-col justify-end pb-8 pt-10 lg:justify-center lg:py-20">
+                    <p className="mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-gold-300 ring-1 ring-white/15 lg:hidden">
+                        <span className="size-1.5 rounded-full bg-gold-400" aria-hidden /> Export · Import · Bulk supply
+                    </p>
+                    <p className="eyebrow eyebrow-dark mb-6 hidden lg:inline-flex">Export · Import · Bulk supply</p>
+                    <h1 id="hero-title" className="max-w-4xl text-[2.6rem] font-extrabold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-[5rem]">
+                        {hero.title}
+                    </h1>
+                    <span className="mt-6 hidden h-1 w-20 rounded-full bg-gold-400 lg:block" aria-hidden />
+                    <p className="mt-4 max-w-2xl text-base leading-relaxed text-forest-100 sm:text-xl lg:mt-6">{hero.subtitle}</p>
+
+                    {/* App-style search, phones and tablets */}
+                    <Link
+                        href="/search"
+                        className="mt-6 flex h-14 items-center gap-3 rounded-2xl bg-white px-4 text-muted shadow-raised lg:hidden"
+                        aria-label="Search products"
+                    >
+                        <Search className="size-5 text-forest-700" aria-hidden />
+                        <span className="flex-1 truncate">Search rice, spices, cashews…</span>
+                        <span className="rounded-lg bg-forest-900 px-2.5 py-1 text-xs font-bold text-gold-300">Search</span>
+                    </Link>
+
+                    <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:gap-3 lg:mt-10">
+                        <ButtonLink href="/quote" variant="gold" size="lg" iconRight={<ArrowRight className="hidden size-5 sm:block" aria-hidden />}>
+                            <span className="sm:hidden">Bulk quote</span>
+                            <span className="hidden sm:inline">Request a bulk quote</span>
+                        </ButtonLink>
+                        <ButtonLink href="/products" variant="light" size="lg">
+                            <span className="sm:hidden">Products</span>
+                            <span className="hidden sm:inline">Browse products</span>
+                        </ButtonLink>
+                    </div>
+                </div>
+
+                <div className="border-t border-white/10 bg-forest-950/80">
+                    <ul className="container-page no-scrollbar flex gap-2 overflow-x-auto py-3 lg:grid lg:grid-cols-4 lg:gap-4 lg:overflow-visible lg:py-6">
+                        {assurances.map(({ icon: Icon, label }) => (
+                            <li
+                                key={label}
+                                className="flex shrink-0 items-center gap-2 rounded-full bg-white/10 px-3.5 py-2 text-sm font-semibold text-white ring-1 ring-white/10 lg:rounded-none lg:bg-transparent lg:p-0 lg:text-base lg:ring-0"
+                            >
+                                <Icon className="size-[1.1rem] shrink-0 text-gold-400 lg:size-5" aria-hidden />
+                                {label}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </section>
+
+            {/* Quick category access: app-style bubbles on phones */}
+            {categories.length > 0 && (
+                <nav aria-label="Browse by category" className="relative z-10 -mt-px bg-white pb-2 pt-5 lg:hidden">
+                    <p className="container-page mb-3 text-xs font-bold uppercase tracking-[0.14em] text-muted">Browse by category</p>
+                    <ul className="container-page no-scrollbar flex gap-4 overflow-x-auto pb-3">
+                        {categories.map((c) => (
+                            <li key={c.id} className="w-[4.75rem] shrink-0">
+                                <Link href={`/products/category/${c.slug}`} className="group flex flex-col items-center gap-2 text-center">
+                                    <span className="relative block size-[4.5rem] overflow-hidden rounded-full bg-forest-900 ring-2 ring-gold-400 ring-offset-2">
+                                        {c.image ? (
+                                            <img src={c.image} alt="" loading="lazy" className="size-full object-cover" />
+                                        ) : (
+                                            <span className="flex size-full items-center justify-center text-gold-400">
+                                                <CategoryIcon icon={c.icon} className="size-7" />
+                                            </span>
+                                        )}
+                                    </span>
+                                    <span className="line-clamp-2 text-xs font-semibold leading-tight text-forest-950">{c.name}</span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+            )}
+
+            {/* Key figures */}
+            {stats.length >= 2 && (
+                <section aria-label="Key figures" className="border-b border-line bg-white">
+                    <dl className="container-page grid grid-cols-2 py-6 sm:flex sm:justify-center sm:divide-x sm:divide-line sm:py-10">
+                        {stats.slice(0, 4).map((s) => (
+                            <div key={s.label} className="flex flex-col-reverse px-2 py-3 text-center sm:w-64 sm:px-6">
+                                <dt className="mt-1 text-xs font-bold uppercase tracking-wider text-muted">{s.label}</dt>
+                                <dd className="font-heading text-4xl font-extrabold text-forest-900 sm:text-5xl">{s.value}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </section>
+            )}
+
+            {/* Categories */}
+            {lead && (
+                <section className="container-page py-14 sm:py-20" aria-labelledby="categories-title">
+                    <SectionHeading
+                        id="categories-title"
+                        eyebrow="What we supply"
+                        title="Product categories"
+                        intro="Staples, spices and foods sourced for importers, wholesalers and manufacturers."
+                        action={
+                            <Link href="/products" className="hidden min-h-11 items-center gap-1 font-semibold text-forest-700 hover:underline sm:inline-flex">
+                                All products <ArrowRight className="size-4" aria-hidden />
+                            </Link>
+                        }
+                    />
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:grid-rows-2">
+                        <CategoryTile category={lead} large className="sm:col-span-2 lg:col-span-1 lg:row-span-2" />
+                        {rest.map((c) => (
+                            <CategoryTile key={c.id} category={c} />
+                        ))}
+                    </div>
+                    <Link href="/products" className="mt-5 inline-flex min-h-11 items-center gap-1 font-semibold text-forest-700 hover:underline sm:hidden">
+                        All products <ArrowRight className="size-4" aria-hidden />
+                    </Link>
+                </section>
+            )}
+
+            {/* Built for volume buyers */}
+            <section className="bg-dots bg-forest-950 py-14 text-white sm:py-20" aria-labelledby="volume-title">
+                <div className="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+                    <div className="relative">
+                        <img src="/images/stock/bulk-sacks.jpg" alt="Stacked sacks of grain ready for dispatch" loading="lazy" className="aspect-[4/3] w-full rounded-[var(--radius-card)] object-cover" />
+                        <div className="absolute -bottom-5 right-4 rounded-[var(--radius-card)] bg-gold-400 px-5 py-4 text-forest-950 shadow-raised sm:right-6">
+                            <p className="font-heading text-lg font-extrabold leading-tight">Trial lots to</p>
+                            <p className="font-heading text-lg font-extrabold leading-tight">full containers</p>
+                        </div>
+                    </div>
+                    <div className="pt-4 lg:pt-0">
+                        <SectionHeading
+                            id="volume-title"
+                            light
+                            eyebrow="For volume buyers"
+                            title="Supply you can plan around"
+                            intro="Importers, distributors and food manufacturers work with us for steady volumes, clear specifications and paperwork that clears customs."
+                            className="sm:mb-8"
+                        />
+                        <ul className="grid gap-5 sm:grid-cols-2">
+                            {volumeReasons.map(({ icon: Icon, title, text }) => (
+                                <li key={title} className="flex gap-4">
+                                    <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-gold-400 ring-1 ring-white/15">
+                                        <Icon className="size-6" aria-hidden />
+                                    </span>
+                                    <span>
+                                        <span className="block font-heading text-lg font-bold text-white">{title}</span>
+                                        <span className="mt-1 block text-sm leading-relaxed text-forest-100">{text}</span>
+                                    </span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            {/* Featured products */}
+            {featured.length > 0 && (
+                <section className="py-14 sm:py-20" aria-labelledby="featured-title">
+                    <div className="container-page">
+                        <SectionHeading
+                            id="featured-title"
+                            eyebrow="In demand"
+                            title="Popular products"
+                            action={
+                                <Link href="/products" className="inline-flex min-h-11 items-center gap-1 font-semibold text-forest-700 hover:underline">
+                                    View all <ArrowRight className="size-4" aria-hidden />
+                                </Link>
+                            }
+                        />
+                    </div>
+                    <ul className="container-page no-scrollbar -mb-2 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible lg:grid-cols-4">
+                        {featured.map((p) => (
+                            <li key={p.id} className="w-[46%] shrink-0 snap-start sm:w-auto">
+                                <ProductCard product={p} />
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
+
+            {/* How a bulk order works */}
+            <section className="border-y border-line bg-white py-14 sm:py-20" aria-labelledby="steps-title">
+                <div className="container-page">
+                    <SectionHeading id="steps-title" eyebrow="How it works" title="From enquiry to your port" intro="No online checkout. Every order is agreed directly with our trade team." />
+                    <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+                        {steps.map(({ title, text }, i) => (
+                            <li key={title} className="relative lg:pr-8">
+                                <div className="flex items-center gap-3">
+                                    <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-forest-900 font-heading text-lg font-extrabold text-gold-400">
+                                        {String(i + 1).padStart(2, '0')}
+                                    </span>
+                                    {i < steps.length - 1 && <span className="hidden h-px flex-1 bg-line lg:block" aria-hidden />}
+                                </div>
+                                <h3 className="mt-4 text-lg font-bold">
+                                    <span className="sr-only">Step {i + 1}: </span>
+                                    {title}
+                                </h3>
+                                <p className="mt-1.5 text-sm leading-relaxed text-muted">{text}</p>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            </section>
+
+            {/* Quote checklist */}
+            <section className="relative isolate overflow-hidden bg-forest-950 py-14 sm:py-20" aria-labelledby="checklist-title">
+                <img src="/images/stock/container-yard.jpg" alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover" />
+                <div className="absolute inset-0 -z-10 bg-forest-950/80" aria-hidden />
+                <div className="container-page grid items-center gap-8 lg:grid-cols-[1fr_28rem] lg:gap-16">
+                    <div className="text-white">
+                        <p className="eyebrow eyebrow-dark mb-3">Get an accurate price, fast</p>
+                        <h2 id="checklist-title" className="text-[1.7rem] font-extrabold leading-tight text-white sm:text-[2.35rem]">
+                            Planning a large or recurring order?
+                        </h2>
+                        <p className="mt-3 max-w-xl text-forest-100 sm:text-lg">
+                            Send the details below and our trade team will come back with a written quotation. Products not listed here can often be sourced on request.
+                        </p>
+                        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                            <ButtonLink href="/quote" variant="gold" size="lg" icon={<MessageSquareText className="size-5" aria-hidden />}>
+                                Start a quotation
+                            </ButtonLink>
+                            <ButtonLink href="/contact?type=callback" variant="light" size="lg">
+                                Request a callback
+                            </ButtonLink>
+                        </div>
+                    </div>
+                    <div className="rounded-[var(--radius-card)] bg-white p-6 shadow-raised sm:p-7">
+                        <h3 className="flex items-center gap-2 text-lg font-bold">
+                            <Ship className="size-5 text-gold-700" aria-hidden /> What to include in your request
+                        </h3>
+                        <ul className="mt-4 divide-y divide-line">
+                            {checklist.map((item) => (
+                                <li key={item} className="flex items-center gap-3 py-2.5 text-ink">
+                                    <BadgeCheck className="size-5 shrink-0 text-forest-600" aria-hidden />
+                                    {item}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            {/* Brands */}
+            {brands.length > 0 && (
+                <section className="container-page py-14 sm:py-20" aria-labelledby="brands-title">
+                    <SectionHeading id="brands-title" eyebrow="Our brands" title="Brands we supply" />
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                        {brands.map((b) => (
+                            <BrandCard key={b.id} brand={b} />
+                        ))}
+                    </div>
+                </section>
+            )}
+
+            {/* Offices + certificates (each shown only once added in the admin) */}
+            {(offices.length > 0 || certificates.length > 0) && (
+                <section className="bg-forest-900 py-14 text-white sm:py-20" aria-label="Offices and certificates">
+                    <div className={cn('container-page grid gap-10', offices.length > 0 && certificates.length > 0 && 'lg:grid-cols-2')}>
+                        {offices.length > 0 && (
+                            <div>
+                                <h2 className="text-2xl font-extrabold text-white sm:text-3xl">Our offices</h2>
+                                <ul className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                                    {offices.map((o) => (
+                                        <li key={o.id} className="rounded-2xl bg-white/5 p-3 ring-1 ring-white/10">
+                                            <span className="block text-xs font-bold tracking-wider text-gold-300">{o.country_code}</span>
+                                            <span className="block font-semibold">{o.country}</span>
+                                            <span className="block text-sm text-forest-200">{o.city}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                                <Link href="/global-presence" className="mt-5 inline-flex min-h-11 items-center gap-1 font-semibold text-gold-300 hover:underline">
+                                    Global presence <ArrowRight className="size-4" aria-hidden />
+                                </Link>
+                            </div>
+                        )}
+                        {certificates.length > 0 && (
+                            <div>
+                                <h2 className="text-2xl font-extrabold text-white sm:text-3xl">Certificates and registrations</h2>
+                                <ul className="mt-6 space-y-2">
+                                    {certificates.map((c) => (
+                                        <li key={c.id} className="flex items-center gap-3 rounded-2xl bg-white/5 p-3 ring-1 ring-white/10">
+                                            <BadgeCheck className="size-6 shrink-0 text-gold-300" aria-hidden />
+                                            <span>
+                                                <span className="block font-semibold">{c.title}</span>
+                                                {c.country && <span className="block text-sm text-forest-200">{c.country}</span>}
+                                            </span>
+                                        </li>
+                                    ))}
+                                </ul>
+                                <Link href="/certificates" className="mt-5 inline-flex min-h-11 items-center gap-1 font-semibold text-gold-300 hover:underline">
+                                    All certificates <ArrowRight className="size-4" aria-hidden />
+                                </Link>
+                            </div>
+                        )}
+                    </div>
+                </section>
+            )}
+
+            {/* News */}
+            {press.length > 0 && (
+                <section className="container-page py-14 sm:py-20" aria-labelledby="press-title">
+                    <SectionHeading
+                        id="press-title"
+                        eyebrow="News"
+                        title="Latest from Sandara"
+                        action={
+                            <Link href="/press-releases" className="inline-flex min-h-11 items-center gap-1 font-semibold text-forest-700 hover:underline">
+                                All press releases <ArrowRight className="size-4" aria-hidden />
+                            </Link>
+                        }
+                    />
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        {press.map((p) => (
+                            <PressCard key={p.id} release={p} />
+                        ))}
+                    </div>
+                </section>
+            )}
+
+            {/* Closing call to action */}
+            <section className="container-page py-14 sm:py-20" aria-labelledby="cta-title">
+                <div className="grid gap-6 rounded-[var(--radius-card)] bg-gold-400 p-7 sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:p-12">
+                    <div>
+                        <h2 id="cta-title" className="text-[1.7rem] font-extrabold leading-tight text-forest-950 sm:text-4xl">
+                            Let’s talk about your next shipment
+                        </h2>
+                        <p className="mt-2 text-forest-900 sm:text-lg">Tell us what you need and where it’s going. We reply to every request.</p>
+                    </div>
+                    <div className="space-y-2">
+                        <ButtonLink href="/quote" variant="primary" size="lg" full>
+                            Request a quote
+                        </ButtonLink>
+                        <ContactActions stacked={false} className="sm:grid-cols-2" />
+                    </div>
+                </div>
+            </section>
+        </>
+    );
+}

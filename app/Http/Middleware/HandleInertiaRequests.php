@@ -1,0 +1,100 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use App\Models\Achievement;
+use App\Models\Brand;
+use App\Models\Category;
+use App\Models\Certificate;
+use App\Models\GalleryItem;
+use App\Models\Office;
+use App\Models\PressRelease;
+use App\Models\TeamMember;
+use App\Services\MediaService;
+use App\Services\SettingsService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Inertia\Middleware;
+
+class HandleInertiaRequests extends Middleware
+{
+    protected $rootView = 'app';
+
+    public function version(Request $request): ?string
+    {
+        return parent::version($request);
+    }
+
+    /** @return array<string, mixed> */
+    public function share(Request $request): array
+    {
+        $isAdmin = $request->is('admin', 'admin/*');
+        $user = $request->user();
+
+        return [
+            ...parent::share($request),
+            'appName' => config('app.name'),
+            'auth' => [
+                'user' => $user ? [
+                    'id' => $user->id,
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'role' => $user->role->value,
+                    'roleLabel' => $user->role->label(),
+                    'abilities' => $user->abilities(),
+                ] : null,
+            ],
+            'flash' => fn () => [
+                'success' => $request->session()->get('success'),
+                'error' => $request->session()->get('error'),
+                'enquiry' => $request->session()->get('enquiry'),
+            ],
+            'site' => $isAdmin ? null : fn () => $this->site(),
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    private function site(): array
+    {
+        $settings = app(SettingsService::class)->all();
+        $media = app(MediaService::class);
+
+        $nav = Cache::remember('site-nav', now()->addMinutes(10), fn () => [
+            'brands' => Brand::query()->active()->ordered()->get(['id', 'name', 'slug', 'type'])
+                ->map->only(['name', 'slug'])->values()->all(),
+            'categories' => Category::query()->active()->ordered()->get(['id', 'name', 'slug', 'icon'])
+                ->map->only(['name', 'slug', 'icon'])->values()->all(),
+            // Sections with nothing published yet are left out of the menus until content is added.
+            'hidden' => array_keys(array_filter([
+                '/brands' => ! Brand::query()->active()->exists(),
+                '/gallery' => ! GalleryItem::query()->active()->exists(),
+                '/team' => ! TeamMember::query()->active()->exists(),
+                '/certificates' => ! Certificate::query()->active()->exists(),
+                '/achievements' => ! Achievement::query()->active()->exists(),
+                '/global-presence' => ! Office::query()->active()->exists(),
+                '/press-releases' => ! PressRelease::query()->published()->exists(),
+            ])),
+        ]);
+
+        return [
+            'name' => $settings['site_name'],
+            'legalName' => $settings['legal_name'],
+            'tagline' => $settings['tagline'],
+            'phone' => $settings['primary_phone'],
+            'email' => $settings['primary_email'],
+            'whatsapp' => preg_replace('/\D+/', '', (string) $settings['whatsapp_number']) ?: null,
+            'hours' => $settings['business_hours'] ?: null,
+            'address' => $settings['head_office_address'],
+            'social' => array_filter([
+                'facebook' => $settings['facebook_url'],
+                'instagram' => $settings['instagram_url'],
+                'linkedin' => $settings['linkedin_url'],
+                'x' => $settings['x_url'],
+                'youtube' => $settings['youtube_url'],
+            ]),
+            'logo' => $media->url('/images/sandara-mark.svg'),
+            'nav' => $nav,
+            'year' => (int) date('Y'),
+        ];
+    }
+}
