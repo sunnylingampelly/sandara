@@ -80,18 +80,31 @@ export default function Home({ hero, stats, categories, featured, brands, office
                 className="relative isolate flex min-h-[calc(100svh-8rem)] flex-col overflow-hidden bg-forest-950 text-white lg:min-h-[calc(100svh-4.5rem)]"
                 aria-labelledby="hero-title"
             >
+                {/* Phones and tablets: the photo as a wide banner, barely cropped, under an app-style panel.
+                    Desktops: the photo fills the whole hero behind the text. */}
                 {hero.image && (
-                    <img src={hero.image} alt="" className="absolute inset-0 -z-10 size-full object-cover object-[78%_center] motion-safe:animate-hero-zoom lg:object-center" fetchPriority="high" decoding="async" />
+                    <div className="relative h-[32svh] min-h-52 shrink-0 overflow-hidden lg:absolute lg:inset-0 lg:-z-10 lg:h-auto lg:min-h-0">
+                        <img src={hero.image} alt="" className="size-full object-cover object-[center_70%] motion-safe:animate-hero-zoom lg:object-center" fetchPriority="high" decoding="async" />
+                        <div className="absolute inset-0 bg-forest-950/10 lg:bg-forest-950/70" aria-hidden />
+                        <p className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-forest-950/80 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-gold-300 ring-1 ring-white/15 lg:hidden">
+                            <span className="size-1.5 rounded-full bg-gold-400" aria-hidden /> Hong Kong · Global bulk supply
+                        </p>
+                    </div>
                 )}
-                <div className="absolute inset-0 -z-10 bg-forest-950/70" aria-hidden />
-                <div className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-forest-950/50 lg:hidden" aria-hidden />
 
-                <div className="container-page flex flex-1 flex-col justify-end pb-8 pt-10 lg:justify-center lg:py-20">
-                    <p className="mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-gold-300 ring-1 ring-white/15 lg:hidden">
-                        <span className="size-1.5 rounded-full bg-gold-400" aria-hidden /> Hong Kong · Global bulk supply
-                    </p>
+                <div
+                    className={cn(
+                        'container-page relative flex flex-1 flex-col pb-8 lg:justify-center lg:py-20',
+                        hero.image ? 'max-lg:-mt-7 max-lg:rounded-t-[1.75rem] max-lg:bg-forest-950 max-lg:pt-7' : 'justify-end pt-10',
+                    )}
+                >
+                    {!hero.image && (
+                        <p className="mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-gold-300 ring-1 ring-white/15 lg:hidden">
+                            <span className="size-1.5 rounded-full bg-gold-400" aria-hidden /> Hong Kong · Global bulk supply
+                        </p>
+                    )}
                     <p className="eyebrow eyebrow-dark mb-6 hidden lg:inline-flex">Hong Kong · Export · Import · Bulk supply</p>
-                    <h1 id="hero-title" className="max-w-4xl text-[2.6rem] font-extrabold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-[5rem]">
+                    <h1 id="hero-title" className="max-w-4xl text-[2.35rem] font-extrabold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-[5rem]">
                         {hero.title}
                     </h1>
                     <span className="mt-6 hidden h-1 w-20 rounded-full bg-gold-400 lg:block" aria-hidden />
