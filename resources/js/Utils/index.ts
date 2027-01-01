@@ -14,6 +14,11 @@ export function whatsappHref(number: string, text?: string): string {
 
 /** Format phone numbers loosely for display without changing the dialled value. */
 export function displayPhone(phone: string): string {
+    const compact = phone.replace(/[^\d+]/g, '');
+    const uk = compact.match(/^\+44(\d{4})(\d{6})$/);
+    if (uk) return `+44 ${uk[1]} ${uk[2]}`;
+    const hk = compact.match(/^\+852(\d{4})(\d{4})$/);
+    if (hk) return `+852 ${hk[1]} ${hk[2]}`;
     return phone.replace(/^(\+\d{2})(\d)/, '$1 $2');
 }
 

@@ -14,6 +14,10 @@ class SettingsService
     private const CACHE_KEY = 'site-settings';
 
     /** Company details from the Hong Kong business registration certificate. */
+    public const PHONE = '+447458643786';
+
+    public const CONTACT_PERSON = 'Vo Tanh Truc';
+
     public const LEGAL_NAME = 'SANDARA Aung Co., Limited';
 
     public const ADDRESS = "No. 5, 17/F, Strand 50\n50 Bonham Strand, Sheung Wan\nHong Kong";
@@ -39,7 +43,8 @@ class SettingsService
                 'founded_year' => ['label' => 'Year founded', 'type' => 'text', 'default' => '', 'help' => 'Shown as "years in trade" on the homepage. Leave empty to hide.'],
             ],
             'contact' => [
-                'primary_phone' => ['label' => 'Main phone number', 'type' => 'text', 'default' => '', 'help' => 'International format, e.g. +85212345678. Used for tap-to-call. Leave empty to hide call buttons.'],
+                'contact_person' => ['label' => 'Contact person', 'type' => 'text', 'default' => self::CONTACT_PERSON, 'help' => 'Name shown next to the phone number. Leave empty to hide.'],
+                'primary_phone' => ['label' => 'Main phone number', 'type' => 'text', 'default' => self::PHONE, 'help' => 'International format, e.g. +85212345678. Used for tap-to-call. Leave empty to hide call buttons.'],
                 'primary_email' => ['label' => 'Main email address', 'type' => 'email', 'default' => ''],
                 'whatsapp_number' => ['label' => 'WhatsApp number', 'type' => 'text', 'default' => '', 'help' => 'Leave empty to hide all WhatsApp buttons. Only add a number the company has approved.'],
                 'business_hours' => ['label' => 'Business hours', 'type' => 'text', 'default' => ''],

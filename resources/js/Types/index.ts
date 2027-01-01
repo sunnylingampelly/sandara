@@ -18,6 +18,7 @@ export interface Site {
     legalName: string;
     tagline: string;
     phone: string | null;
+    contactPerson: string | null;
     email: string | null;
     whatsapp: string | null;
     hours: string | null;

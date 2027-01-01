@@ -50,6 +50,14 @@ class SeoService
             'foundingDate' => $s['founded_year'] ?: null,
             'email' => $s['primary_email'] ?: null,
             'telephone' => $s['primary_phone'] ?: null,
+            'contactPoint' => filled($s['primary_phone']) ? array_filter([
+                '@type' => 'ContactPoint',
+                'contactType' => 'sales',
+                'telephone' => $s['primary_phone'],
+                'name' => $s['contact_person'] ?: null,
+                'areaServed' => 'Worldwide',
+                'availableLanguage' => 'English',
+            ]) : null,
             'address' => filled($s['head_office_address']) ? [
                 '@type' => 'PostalAddress',
                 'streetAddress' => preg_replace('/\s*\R\s*/', ', ', trim(str_ireplace(config('sandara.region'), '', $s['head_office_address'])), -1),

@@ -90,7 +90,10 @@ export function Footer() {
                             <li>
                                 <a href={telHref(site.phone)} className="flex min-h-10 items-center gap-3 hover:text-white">
                                     <Phone className="size-5 shrink-0 text-gold-300" aria-hidden />
-                                    {displayPhone(site.phone)}
+                                    <span>
+                                        {site.contactPerson && <span className="block font-semibold text-white">{site.contactPerson}</span>}
+                                        {displayPhone(site.phone)}
+                                    </span>
                                 </a>
                             </li>
                         )}

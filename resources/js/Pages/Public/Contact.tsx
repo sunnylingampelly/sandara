@@ -1,4 +1,4 @@
-import { ChevronRight, Clock, MapPin, MessageSquareText, PhoneCall } from 'lucide-react';
+import { ChevronRight, Clock, MapPin, MessageSquareText, PhoneCall, UserRound } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { OfficeCard } from '@/Components/public/Cards';
 import { ContactActions } from '@/Components/public/ContactActions';
@@ -9,7 +9,7 @@ import { ButtonLink } from '@/Components/ui/Button';
 import { Card } from '@/Components/ui/Misc';
 import { useSite } from '@/Hooks/useShared';
 import type { OfficeData } from '@/Types';
-import { cn } from '@/Utils';
+import { cn, displayPhone, telHref } from '@/Utils';
 
 type Tab = 'contact' | 'callback';
 
@@ -103,6 +103,17 @@ export default function Contact({ offices, initialType }: { offices: OfficeData[
                             <p className="text-sm text-muted">Send the form and our sales team will reply within one to two business days.</p>
                         )}
                         <p className="mt-4 text-sm text-muted">We work with buyers in every time zone and reply within one to two business days.</p>
+                        {site.phone && (
+                            <a href={telHref(site.phone)} className="mt-4 flex items-center gap-3 rounded-xl border border-line bg-white p-3 hover:border-forest-300">
+                                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-forest-50 text-forest-700">
+                                    <UserRound className="size-5" aria-hidden />
+                                </span>
+                                <span className="min-w-0">
+                                    {site.contactPerson && <span className="block font-bold text-forest-950">{site.contactPerson}</span>}
+                                    <span className="block text-sm text-muted">{displayPhone(site.phone)}</span>
+                                </span>
+                            </a>
+                        )}
                         {(site.phone || site.email || site.whatsapp) && <ContactActions stacked className="mt-4" />}
                         {site.hours && (
                             <p className="mt-4 flex items-center gap-2 text-sm text-muted">

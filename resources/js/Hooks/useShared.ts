@@ -10,6 +10,7 @@ const fallbackSite: Site = {
     legalName: 'SANDARA Aung Co., Limited',
     tagline: 'Agricultural trading from Hong Kong',
     phone: null,
+    contactPerson: null,
     email: null,
     whatsapp: null,
     hours: null,
