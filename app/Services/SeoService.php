@@ -21,7 +21,7 @@ class SeoService
         $site = $this->settings->get('site_name', 'Sandara');
         $title = filled($meta['title'] ?? null) ? $meta['title'].' | '.$site : $site.' | '.$this->settings->get('tagline');
         $description = Str::limit(strip_tags((string) ($meta['description'] ?? $this->settings->get('default_description'))), 300);
-        $image = $meta['image'] ?? app(MediaService::class)->url($this->settings->get('og_image'));
+        $image = $meta['image'] ?? app(MediaService::class)->url($this->settings->get('og_image')) ?: '/images/og-default.jpg';
 
         return [
             'title' => $title,
@@ -46,7 +46,7 @@ class SeoService
             'name' => $s['legal_name'] ?: $s['site_name'],
             'alternateName' => $s['legal_name'] !== $s['site_name'] ? $s['site_name'] : null,
             'url' => url('/'),
-            'logo' => url('/images/sandara-mark.svg'),
+            'logo' => url('/images/sandara-logo-square.png'),
             'foundingDate' => $s['founded_year'] ?: null,
             'email' => $s['primary_email'] ?: null,
             'telephone' => $s['primary_phone'] ?: null,

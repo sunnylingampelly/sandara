@@ -16,7 +16,7 @@ const fallbackSite: Site = {
     address: null,
     location: { timezone: 'Asia/Hong_Kong', timezoneLabel: 'HKT', utcOffset: 'UTC+8', locality: 'Sheung Wan', region: 'Hong Kong', mapUrl: null },
     social: {},
-    logo: '/images/sandara-mark.svg',
+    logo: '/images/sandara-logo-square.png',
     nav: { brands: [], categories: [], hidden: [] },
     year: new Date().getFullYear(),
 };

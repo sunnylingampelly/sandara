@@ -1,3 +1,4 @@
+import { BrandMark } from '@/Components/public/Logo';
 import { Head, Link } from '@inertiajs/react';
 import { ArrowLeft, House } from 'lucide-react';
 import { buttonClasses } from '@/Components/ui/Button';
@@ -19,7 +20,7 @@ export default function Error({ status }: { status: number }) {
                 <title>{`${title} | Sandara`}</title>
                 <meta name="robots" content="noindex" />
             </Head>
-            <img src="/images/sandara-mark.svg" alt="Sandara" className="size-14" />
+            <BrandMark alt="Sandara" className="size-16 rounded-2xl p-1.5" />
             <p className="mt-6 font-heading text-6xl font-extrabold text-forest-200">{status}</p>
             <h1 className="mt-2 text-2xl font-extrabold sm:text-3xl">{title}</h1>
             <p className="mt-2 max-w-md text-muted">{text}</p>

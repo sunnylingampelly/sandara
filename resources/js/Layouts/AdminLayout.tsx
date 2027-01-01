@@ -1,3 +1,4 @@
+import { BrandMark } from '@/Components/public/Logo';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import {
     Award,
@@ -118,7 +119,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     const sidebar = (
         <div className="flex h-full flex-col">
             <Link href="/admin" className="mb-6 flex items-center gap-2.5 px-3">
-                <img src="/images/sandara-mark.svg" alt="" className="size-9" />
+                <BrandMark />
                 <span>
                     <span className="block font-heading text-base font-extrabold text-white">Sandara</span>
                     <span className="block text-xs text-forest-300">Administration</span>

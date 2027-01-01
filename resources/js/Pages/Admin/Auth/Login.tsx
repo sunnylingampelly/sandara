@@ -1,3 +1,4 @@
+import { BrandMark } from '@/Components/public/Logo';
 import { Head, useForm } from '@inertiajs/react';
 import { LogIn } from 'lucide-react';
 import type { FormEvent } from 'react';
@@ -22,7 +23,7 @@ export default function Login() {
             <Flash />
             <div className="w-full max-w-md">
                 <div className="mb-6 flex items-center justify-center gap-3">
-                    <img src="/images/sandara-mark.svg" alt="" className="size-11" />
+                    <BrandMark className="size-12" />
                     <div>
                         <p className="font-heading text-xl font-extrabold text-white">Sandara</p>
                         <p className="text-sm text-forest-300">Website administration</p>

@@ -105,7 +105,7 @@ class HandleInertiaRequests extends Middleware
                 'x' => $settings['x_url'],
                 'youtube' => $settings['youtube_url'],
             ]),
-            'logo' => $media->url('/images/sandara-mark.svg'),
+            'logo' => $media->url('/images/sandara-logo-square.png'),
             'nav' => $nav,
             'year' => (int) date('Y'),
         ];

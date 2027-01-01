@@ -1,10 +1,13 @@
 {
     "name": "Sandara",
     "short_name": "Sandara",
-    "description": "Agricultural trading and food supply",
+    "description": "Agricultural trading from Hong Kong",
     "start_url": "/",
     "display": "standalone",
     "background_color": "#F8F7F2",
-    "theme_color": "#10291f",
-    "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+    "theme_color": "#0b2614",
+    "icons": [
+        { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+        { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    ]
 }

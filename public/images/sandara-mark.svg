@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sandara">
-  <!-- Placeholder mark: replace with the approved Sandara logo before launch. -->
-  <rect width="64" height="64" rx="16" fill="#1B4332"/>
-  <path d="M32 50c0-14 6-24 18-30-2 14-8 24-18 30Z" fill="#D4A843"/>
-  <path d="M32 50c0-11-5-19-15-24 1 11 6 19 15 24Z" fill="#40916C"/>
-  <path d="M32 52V24" stroke="#F8F7F2" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="32" cy="17" r="4" fill="#F8F7F2"/>
-</svg>

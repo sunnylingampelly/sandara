@@ -11,17 +11,20 @@
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     --font-heading: 'Manrope Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 
-    /* Brand palette — reconcile with the approved Sandara identity before launch. */
-    --color-forest-50: #eef5f0;
-    --color-forest-100: #d8e8dd;
-    --color-forest-200: #b4d3bf;
-    --color-forest-300: #86b79a;
-    --color-forest-500: #40916c;
-    --color-forest-600: #2d6a4f;
-    --color-forest-700: #245a43;
-    --color-forest-800: #1f4d3a;
-    --color-forest-900: #1b4332;
-    --color-forest-950: #10291f;
+    /* Brand palette, matched to the Sandara logo (green #037201, red #FB0100). */
+    --color-forest-50: #eff7f1;
+    --color-forest-100: #d9ecdd;
+    --color-forest-200: #b6d8bd;
+    --color-forest-300: #85bf92;
+    --color-forest-500: #2f8f47;
+    --color-forest-600: #1f7336;
+    --color-forest-700: #1c5f2f;
+    --color-forest-800: #175028;
+    --color-forest-900: #123f20;
+    --color-forest-950: #0b2614;
+
+    /* The logo's red "sun": a small accent only, never large fills next to green. */
+    --color-sun: #e8140c;
 
     --color-gold-50: #fcf7ea;
     --color-gold-100: #f7ecd0;
@@ -39,8 +42,8 @@
     --color-danger-50: #fef3f2;
 
     --radius-card: 14px;
-    --shadow-card: 0 1px 2px rgb(16 41 31 / 0.05), 0 2px 8px rgb(16 41 31 / 0.04);
-    --shadow-raised: 0 4px 24px rgb(16 41 31 / 0.10);
+    --shadow-card: 0 1px 2px rgb(11 38 20 / 0.05), 0 2px 8px rgb(11 38 20 / 0.04);
+    --shadow-raised: 0 4px 24px rgb(11 38 20 / 0.10);
 
     --animate-sheet-up: sheet-up 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
     --animate-fade-in: fade-in 180ms ease-out;
@@ -129,9 +132,10 @@
     color: var(--eyebrow-color, var(--color-gold-700));
     &::before {
         content: '';
-        width: 1.75rem;
-        height: 2px;
-        background: currentColor;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 9999px;
+        background: var(--color-sun);
     }
 }
 
