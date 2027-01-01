@@ -376,7 +376,7 @@ function EnquiryCore({
                         ))}
                         {honeypot}
                     </div>
-                    <div className="shrink-0 space-y-2.5 border-t border-line bg-white px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+                    <div className="shrink-0 space-y-2.5 border-t border-line bg-white px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] typing:py-2">
                         {alert}
                         <div className="flex gap-2">
                             {step > 0 && (
@@ -394,7 +394,7 @@ function EnquiryCore({
                                 </Button>
                             )}
                         </div>
-                        {step === lastStep && consent}
+                        {step === lastStep && <div className="typing:hidden">{consent}</div>}
                     </div>
                 </form>
             )}

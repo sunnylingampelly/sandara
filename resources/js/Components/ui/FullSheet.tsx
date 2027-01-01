@@ -50,27 +50,28 @@ export function FullSheet({ open, onClose, title, subtitle, header, children }: 
                 aria-modal="true"
                 aria-labelledby={titleId}
                 tabIndex={-1}
-                className="relative flex h-[calc(100%-0.75rem-env(safe-area-inset-top))] w-full animate-sheet-up flex-col overflow-hidden rounded-t-3xl bg-cream shadow-raised outline-none sm:h-auto sm:max-h-full sm:max-w-lg sm:rounded-3xl"
+                className="relative flex h-[calc(100%-0.75rem-env(safe-area-inset-top))] w-full animate-sheet-up flex-col overflow-hidden rounded-t-3xl bg-cream shadow-raised outline-none typing:h-full typing:rounded-t-none sm:h-auto sm:max-h-full sm:max-w-lg sm:rounded-3xl sm:typing:h-auto sm:typing:rounded-3xl"
             >
                 <div className="shrink-0 border-b border-line bg-white">
-                    <div className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-line sm:hidden" aria-hidden />
-                    <div className="flex items-center gap-3 px-5 pb-3 pt-2 sm:pt-4">
+                    <div className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-line typing:hidden sm:hidden" aria-hidden />
+                    <div className="flex items-center gap-3 px-5 pb-3 pt-2 typing:py-1.5 sm:pt-4">
                         <div className="min-w-0 flex-1">
-                            <h2 id={titleId} className="truncate text-lg font-bold text-forest-950">
+                            <h2 id={titleId} className="truncate text-lg font-bold text-forest-950 typing:text-base">
                                 {title}
                             </h2>
-                            {subtitle && <p className="truncate text-sm text-muted">{subtitle}</p>}
+                            {subtitle && <p className="truncate text-sm text-muted typing:hidden">{subtitle}</p>}
                         </div>
                         <button
                             type="button"
                             onClick={onClose}
-                            className="-mr-2 inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-cream text-forest-900 active:bg-cream-200"
+                            className="-mr-2 inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-cream text-forest-900 active:bg-cream-200 typing:size-10"
                             aria-label="Close"
                         >
                             <X className="size-5" aria-hidden />
                         </button>
                     </div>
-                    {header}
+                    {/* Step indicator etc.: hidden while the keyboard is up, to give the fields room. */}
+                    {header && <div className="typing:hidden">{header}</div>}
                 </div>
                 <div className="flex min-h-0 flex-1 flex-col">{children}</div>
             </div>
