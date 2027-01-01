@@ -43,7 +43,7 @@ class HomeController extends Controller
             'hero' => [
                 'title' => $s['hero_title'],
                 'subtitle' => $s['hero_subtitle'],
-                'image' => $media->url($s['hero_image'] ?: '/images/stock/hero-port.jpg'),
+                'image' => $media->url($s['hero_image'] ?: '/images/stock/hong-kong-port.jpg'),
                 'customImage' => filled($s['hero_image']),
             ],
             'stats' => $stats,

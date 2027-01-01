@@ -6,7 +6,6 @@ Replace them with Sandara's own photos before launch, or keep this credit list p
 
 | File | Source | Author | Licence |
 | --- | --- | --- | --- |
-| `hero-port.jpg` | [Bittersee Suezkanal.jpg](https://commons.wikimedia.org/wiki/File:Bittersee_Suezkanal.jpg) | Gregor Rom | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `grains-and-pulses.jpg` | [Arr0z.jpg](https://commons.wikimedia.org/wiki/File:Arr0z.jpg) | CarolParro | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `spices-and-herbs.jpg` | [Jerusalem IMG 6862 (6190162601).jpg](https://commons.wikimedia.org/wiki/File:Jerusalem_IMG_6862_(6190162601).jpg) | Brian Jeffery Beggerly from S'pore (Singapore), Singapore | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | `nuts-seeds-and-dried-fruit.jpg` | [Cashew Nut Tree - കശുമാവ് 01.JPG](https://commons.wikimedia.org/wiki/File:Cashew_Nut_Tree_-_%E0%B4%95%E0%B4%B6%E0%B5%81%E0%B4%AE%E0%B4%BE%E0%B4%B5%E0%B5%8D_01.JPG) | കാക്കര | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
@@ -44,3 +43,4 @@ Replace them with Sandara's own photos before launch, or keep this credit list p
 | `products/chilli-paste.jpg` | [Samabal Tempoyak.jpg](https://commons.wikimedia.org/wiki/File:Samabal_Tempoyak.jpg) | Mdsheth1986 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `products/dried-red-chilli.jpg` | [Moroccan spices.jpg](https://commons.wikimedia.org/wiki/File:Moroccan_spices.jpg) | Kyle Simourd | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | `stock/hong-kong-port.jpg` | [Hong Kong Harbour 4.jpg](https://commons.wikimedia.org/wiki/File:Hong_Kong_Harbour_4.jpg) | Wilfredo Rodríguez (Wilfredor) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| `stock/hong-kong-skyline.jpg` | [2024-12-27 View of Central and Sheung Wan from Kowloon Public Pier at night 1.jpg](https://commons.wikimedia.org/wiki/File:2024-12-27_View_of_Central_and_Sheung_Wan_from_Kowloon_Public_Pier_at_night_1.jpg) | Alexkom000 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |

@@ -85,7 +85,7 @@ export default function Home({ hero, stats, categories, featured, brands, office
                 {hero.image && (
                     <div className="relative h-[32svh] min-h-52 shrink-0 overflow-hidden lg:absolute lg:inset-0 lg:-z-10 lg:h-auto lg:min-h-0">
                         <img src={hero.image} alt="" className="size-full object-cover object-[center_70%] motion-safe:animate-hero-zoom lg:object-center" fetchPriority="high" decoding="async" />
-                        <div className="absolute inset-0 bg-forest-950/10 lg:bg-forest-950/70" aria-hidden />
+                        <div className="absolute inset-0 bg-forest-950/10 lg:bg-forest-950/55" aria-hidden />
                         <p className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-forest-950/80 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-gold-300 ring-1 ring-white/15 lg:hidden">
                             <span className="size-1.5 rounded-full bg-gold-400" aria-hidden /> Hong Kong · Global bulk supply
                         </p>
@@ -201,8 +201,8 @@ export default function Home({ hero, stats, categories, featured, brands, office
                             </Link>
                         }
                     />
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:grid-rows-2">
-                        <CategoryTile category={lead} large className="sm:col-span-2 lg:col-span-1 lg:row-span-2" />
+                    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:grid-rows-2">
+                        <CategoryTile category={lead} large className="col-span-2 lg:col-span-1 lg:row-span-2" />
                         {rest.map((c) => (
                             <CategoryTile key={c.id} category={c} />
                         ))}
@@ -278,7 +278,7 @@ export default function Home({ hero, stats, categories, featured, brands, office
             <section className="py-14 sm:py-20" aria-labelledby="hk-title">
                 <div className="container-page grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
                     <div className="relative overflow-hidden rounded-[var(--radius-card)] bg-forest-950 shadow-raised">
-                        <img src="/images/stock/hong-kong-port.jpg" alt="Hong Kong's Kwai Tsing container port at night" loading="lazy" decoding="async" className="aspect-[4/3] size-full object-cover" />
+                        <img src="/images/stock/hong-kong-skyline.jpg" alt="Central and Sheung Wan, Hong Kong, at night" loading="lazy" decoding="async" className="aspect-[4/3] size-full object-cover" />
                         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-forest-950/75 px-4 py-3 text-white sm:px-5">
                             <p className="text-sm font-semibold">
                                 Hong Kong

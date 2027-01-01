@@ -37,18 +37,18 @@ export function CategoryTile({ category, className, large }: { category: Categor
     return (
         <Link
             href={`/products/category/${category.slug}`}
-            className={cn('group relative flex min-h-56 overflow-hidden rounded-[var(--radius-card)] bg-forest-900 shadow-card sm:min-h-64', className)}
+            className={cn('group relative flex overflow-hidden rounded-[var(--radius-card)] bg-forest-900 shadow-card sm:min-h-64', large ? 'min-h-56' : 'min-h-44', className)}
         >
             <img src={category.image} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105" />
             <span className="absolute inset-0 bg-forest-950/25 transition-colors group-hover:bg-forest-950/10" aria-hidden />
-            <span className="relative mt-auto w-full bg-forest-950/85 p-4 sm:p-5">
+            <span className={cn('relative mt-auto w-full bg-forest-950/85 sm:p-5', large ? 'p-4' : 'p-3')}>
                 <span className="flex items-center justify-between gap-3">
                     <span className="min-w-0">
-                        <span className={cn('block font-heading font-extrabold text-white', large ? 'text-xl sm:text-2xl' : 'text-lg')}>{category.name}</span>
-                        {category.count !== null && <span className="mt-0.5 block text-sm text-gold-300">{category.count} products</span>}
+                        <span className={cn('block font-heading font-extrabold leading-tight text-white', large ? 'text-xl sm:text-2xl' : 'text-[0.95rem] sm:text-lg')}>{category.name}</span>
+                        {category.count !== null && <span className={cn('mt-0.5 block text-gold-300', large ? 'text-sm' : 'text-xs sm:text-sm')}>{category.count} products</span>}
                         {large && category.summary && <span className="mt-2 hidden max-w-md text-sm text-forest-100 sm:block">{category.summary}</span>}
                     </span>
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gold-400 text-forest-950 transition-transform group-hover:translate-x-0.5">
+                    <span className={cn('size-10 shrink-0 items-center justify-center rounded-full bg-gold-400 text-forest-950 transition-transform group-hover:translate-x-0.5', large ? 'flex' : 'hidden sm:flex')}>
                         <ArrowRight className="size-5" aria-hidden />
                     </span>
                 </span>

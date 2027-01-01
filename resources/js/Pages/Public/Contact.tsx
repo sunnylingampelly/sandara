@@ -74,7 +74,7 @@ export default function Contact({ offices, initialType }: { offices: OfficeData[
                 <aside className="space-y-4">
                     <Card className="overflow-hidden">
                         <div className="relative">
-                            <img src="/images/stock/hong-kong-port.jpg" alt="" loading="lazy" className="h-32 w-full object-cover" />
+                            <img src="/images/stock/hong-kong-skyline.jpg" alt="" loading="lazy" className="h-32 w-full object-cover" />
                             <span className="absolute inset-0 bg-forest-950/55" aria-hidden />
                             <p className="absolute bottom-3 left-5 text-white">
                                 <span className="block text-xs font-bold uppercase tracking-[0.14em] text-gold-300">Hong Kong office</span>
