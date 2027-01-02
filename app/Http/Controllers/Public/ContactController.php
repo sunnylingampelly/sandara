@@ -35,7 +35,7 @@ class ContactController extends Controller
         }
 
         return Inertia::render('Public/Quote', [
-            'seo' => $this->seo->make(['title' => 'Request a quote', 'description' => 'Request a quotation for grains, spices, nuts, seafood or processed foods from SANDARA Aung Co., Limited. We reply within one to two business days.', 'noindex' => (bool) $product]),
+            'seo' => $this->seo->make(['title' => 'Request a quote', 'description' => 'Request a quotation for grains, spices, areca nuts, seafood or packaged foods from SANDARA Aung Co., Limited. We reply within one to two business days.', 'noindex' => (bool) $product]),
             'product' => $product ? Presenter::productCard($product) : null,
             // Every listed product, grouped by category, for the product dropdown.
             'productGroups' => Category::query()->active()->ordered()

@@ -32,6 +32,41 @@ class AdminAccessTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_users_can_change_their_own_email_and_password(): void
+    {
+        $user = $this->user(Role::SuperAdmin, ['email' => 'admin@example.com']);
+
+        $this->actingAs($user)->patch('/admin/profile', ['name' => 'Site owner', 'email' => ' Owner@Example.com '])
+            ->assertSessionHasNoErrors()->assertSessionHas('success');
+        $this->assertSame('owner@example.com', $user->fresh()->email);
+
+        $this->put('/admin/profile/password', ['current_password' => 'wrong', 'password' => 'Newpass2027', 'password_confirmation' => 'Newpass2027'])
+            ->assertSessionHasErrors('current_password');
+        $this->put('/admin/profile/password', ['current_password' => 'password', 'password' => 'short', 'password_confirmation' => 'short'])
+            ->assertSessionHasErrors('password');
+        $this->put('/admin/profile/password', ['current_password' => 'password', 'password' => 'Example2027pw', 'password_confirmation' => 'Example2027pw'])
+            ->assertSessionHasNoErrors()->assertSessionHas('success');
+
+        $this->post('/admin/logout');
+        $this->post('/admin/login', ['email' => 'admin@example.com', 'password' => 'password'])->assertSessionHasErrors('email');
+        $this->post('/admin/login', ['email' => 'owner@example.com', 'password' => 'password'])->assertSessionHasErrors('email');
+        $this->post('/admin/login', ['email' => 'Owner@example.com', 'password' => 'Example2027pw'])->assertRedirect('/admin');
+        $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_super_admin_can_change_their_login_from_admin_users(): void
+    {
+        $user = $this->user(Role::SuperAdmin, ['email' => 'admin@example.com']);
+
+        $this->actingAs($user)->put("/admin/users/{$user->id}", ['name' => 'Site owner', 'email' => 'owner2@example.com', 'role' => 'super_admin', 'is_active' => true, 'password' => 'Example2027pw'])
+            ->assertSessionHasNoErrors();
+        $this->put("/admin/users/{$user->id}", ['name' => 'Site owner', 'email' => 'owner2@example.com', 'role' => 'super_admin', 'is_active' => true, 'password' => ''])
+            ->assertSessionHasNoErrors();
+
+        $this->post('/admin/logout');
+        $this->post('/admin/login', ['email' => 'owner2@example.com', 'password' => 'Example2027pw'])->assertRedirect('/admin');
+    }
+
     public function test_wrong_passwords_and_inactive_accounts_are_rejected(): void
     {
         $this->user(Role::Admin, ['email' => 'admin@example.com']);
