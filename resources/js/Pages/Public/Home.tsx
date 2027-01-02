@@ -1,7 +1,9 @@
 import { Link } from '@inertiajs/react';
+import { useEffect, useRef, useState } from 'react';
 import {
     Anchor,
     ArrowRight,
+    ChevronDown,
     BadgeCheck,
     Boxes,
     ClipboardCheck,
@@ -69,6 +71,59 @@ const hongKongFacts = [
 
 const checklist = ['Product and grade', 'Quantity (MT or containers)', 'Incoterm (FOB, CFR, CIF…)', 'Destination port', 'Packing and labelling', 'Delivery window'];
 
+/**
+ * Heading size steps down as the admin-edited title gets longer, so the hero keeps to one
+ * screen. Character count keeps server and browser output identical (no measuring).
+ */
+function heroTitleSize(title: string): string {
+    const length = title.trim().length;
+    if (length <= 45) return 'text-[2.35rem] leading-[1.04] sm:text-6xl lg:text-[4.75rem] lg:short:text-[3.9rem] max-lg:short:text-[2.1rem]';
+    if (length <= 75) return 'text-[2rem] leading-[1.08] sm:text-5xl lg:text-[3.6rem] lg:short:text-[3.1rem] max-lg:short:text-[1.8rem]';
+    if (length <= 110) return 'text-[1.7rem] leading-[1.12] sm:text-4xl lg:text-[3rem] lg:short:text-[2.6rem] max-lg:short:text-[1.55rem]';
+    return 'text-[1.5rem] leading-[1.15] sm:text-3xl lg:text-[2.5rem] lg:short:text-[2.2rem] max-lg:short:text-[1.4rem]';
+}
+
+/** Subheading kept to three lines; "Read more" appears only when the text is actually cut off. */
+function HeroSubtitle({ text }: { text: string }) {
+    const ref = useRef<HTMLParagraphElement>(null);
+    const [expanded, setExpanded] = useState(false);
+    const [clipped, setClipped] = useState(false);
+
+    useEffect(() => {
+        const el = ref.current;
+        if (!el || expanded) return;
+        const check = () => setClipped(el.scrollHeight > el.clientHeight + 1);
+        check();
+        const observer = new ResizeObserver(check);
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, [text, expanded]);
+
+    return (
+        <div className="mt-4 max-w-2xl lg:mt-6 lg:short:mt-4">
+            <p
+                ref={ref}
+                id="hero-subtitle"
+                className={cn('text-base leading-relaxed text-forest-100 sm:text-xl lg:short:text-lg', !expanded && 'line-clamp-3 max-lg:short:line-clamp-2')}
+            >
+                {text}
+            </p>
+            {(clipped || expanded) && (
+                <button
+                    type="button"
+                    onClick={() => setExpanded((v) => !v)}
+                    aria-expanded={expanded}
+                    aria-controls="hero-subtitle"
+                    className="-my-1.5 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-gold-300 hover:text-gold-100 sm:text-base"
+                >
+                    {expanded ? 'Show less' : 'Read more'}
+                    <ChevronDown className={cn('size-4 transition-transform', expanded && 'rotate-180')} aria-hidden />
+                </button>
+            )}
+        </div>
+    );
+}
+
 export default function Home({ hero, stats, categories, featured, brands, offices, certificates, press }: Props) {
     const [lead, ...rest] = categories;
     const site = useSite();
@@ -83,7 +138,7 @@ export default function Home({ hero, stats, categories, featured, brands, office
                 {/* Phones and tablets: the photo as a wide banner, barely cropped, under an app-style panel.
                     Desktops: the photo fills the whole hero behind the text. */}
                 {hero.image && (
-                    <div className="relative h-[32svh] min-h-52 shrink-0 overflow-hidden lg:absolute lg:inset-0 lg:-z-10 lg:h-auto lg:min-h-0">
+                    <div className="relative h-[30svh] min-h-48 shrink-0 overflow-hidden max-lg:short:h-[24svh] max-lg:short:min-h-36 lg:absolute lg:inset-0 lg:-z-10 lg:h-auto lg:min-h-0">
                         <img src={hero.image} alt="" className="size-full object-cover object-[center_70%] motion-safe:animate-hero-zoom lg:object-center" fetchPriority="high" decoding="async" />
                         <div className="absolute inset-0 bg-forest-950/10 lg:bg-forest-950/55" aria-hidden />
                         <p className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-forest-950/80 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-gold-300 ring-1 ring-white/15 lg:hidden">
@@ -94,7 +149,7 @@ export default function Home({ hero, stats, categories, featured, brands, office
 
                 <div
                     className={cn(
-                        'container-page relative flex flex-1 flex-col pb-8 lg:justify-center lg:py-20',
+                        'container-page relative flex flex-1 flex-col pb-8 lg:justify-center lg:py-16 lg:short:py-9',
                         hero.image ? 'max-lg:-mt-7 max-lg:rounded-t-[1.75rem] max-lg:bg-forest-950 max-lg:pt-7' : 'justify-end pt-10',
                     )}
                 >
@@ -103,17 +158,17 @@ export default function Home({ hero, stats, categories, featured, brands, office
                             <span className="size-1.5 rounded-full bg-gold-400" aria-hidden /> Hong Kong · Global bulk supply
                         </p>
                     )}
-                    <p className="eyebrow eyebrow-dark mb-6 hidden lg:inline-flex">Hong Kong · Export · Import · Bulk supply</p>
-                    <h1 id="hero-title" className="max-w-4xl text-[2.35rem] font-extrabold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-[5rem]">
+                    <p className="eyebrow eyebrow-dark mb-6 hidden lg:inline-flex lg:short:mb-4">Hong Kong · Export · Import · Bulk supply</p>
+                    <h1 id="hero-title" className={cn('max-w-4xl font-extrabold tracking-tight text-balance text-white', heroTitleSize(hero.title))}>
                         {hero.title}
                     </h1>
-                    <span className="mt-6 hidden h-1 w-20 rounded-full bg-gold-400 lg:block" aria-hidden />
-                    <p className="mt-4 max-w-2xl text-base leading-relaxed text-forest-100 sm:text-xl lg:mt-6">{hero.subtitle}</p>
+                    <span className="mt-6 hidden h-1 w-20 rounded-full bg-gold-400 lg:block lg:short:mt-4" aria-hidden />
+                    {hero.subtitle && <HeroSubtitle text={hero.subtitle} />}
 
                     {/* App-style search, phones and tablets */}
                     <Link
                         href="/search"
-                        className="mt-6 flex h-14 items-center gap-3 rounded-2xl bg-white px-4 text-muted shadow-raised lg:hidden"
+                        className="mt-5 flex h-14 items-center gap-3 rounded-2xl bg-white px-4 text-muted shadow-raised max-lg:short:mt-4 max-lg:short:h-12 lg:hidden"
                         aria-label="Search products"
                     >
                         <Search className="size-5 text-forest-700" aria-hidden />
@@ -121,7 +176,7 @@ export default function Home({ hero, stats, categories, featured, brands, office
                         <span className="rounded-lg bg-forest-900 px-2.5 py-1 text-xs font-bold text-gold-300">Search</span>
                     </Link>
 
-                    <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:gap-3 lg:mt-10">
+                    <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:gap-3 lg:mt-9 lg:short:mt-6">
                         <ButtonLink href="/quote" variant="gold" size="lg" iconRight={<ArrowRight className="hidden size-5 sm:block" aria-hidden />}>
                             <span className="sm:hidden">Bulk quote</span>
                             <span className="hidden sm:inline">Request a bulk quote</span>

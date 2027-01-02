@@ -61,5 +61,8 @@ class CatalogSeeder extends Seeder
                 }
             }
         }
+
+        // Starting product descriptions (database/data/product-copy.php); fills empty fields only.
+        ProductCopy::fillEmpty();
     }
 }

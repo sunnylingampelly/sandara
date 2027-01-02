@@ -22,7 +22,11 @@ export function ProductCard({ product, className }: { product: ProductCardData; 
             <div className="flex flex-1 flex-col gap-1 p-3 sm:p-4">
                 {product.category && <p className="text-[0.7rem] font-bold uppercase tracking-wider text-gold-700">{product.category.name}</p>}
                 <h3 className="line-clamp-2 text-[0.95rem] font-bold leading-snug sm:text-base">{product.name}</h3>
-                {product.summary && <p className="line-clamp-2 hidden text-sm text-muted sm:block">{product.summary}</p>}
+                {product.summary && (
+                    <p className="line-clamp-2 text-[0.8rem] leading-snug text-muted sm:text-sm" title={product.summary}>
+                        {product.summary}
+                    </p>
+                )}
                 <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-semibold text-forest-700">
                     Details <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
                 </span>

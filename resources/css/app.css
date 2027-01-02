@@ -2,6 +2,13 @@
 
 /* Set on <html> by useTypingMode while a text field has focus (phone keyboard open). */
 @custom-variant typing (&:where([data-typing], [data-typing] *));
+
+/* Short screens (laptops, small phones): the hero tightens so it still fits one screen. */
+@custom-variant short {
+    @media (max-height: 820px) {
+        @slot;
+    }
+}
 @plugin '@tailwindcss/typography';
 
 @source '../views';
