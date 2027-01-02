@@ -111,7 +111,7 @@ export function Footer() {
             <div className="border-t border-white/10">
                 <div className="container-page flex flex-col gap-3 py-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
                     <p>
-                        © {site.year} {site.legalName}. Registered in Hong Kong. All rights reserved.
+                        © 2024 {site.legalName}. Registered in Hong Kong. All rights reserved.
                     </p>
                     <ul className="flex flex-wrap gap-x-4 gap-y-1">
                         {visibleLinks(
