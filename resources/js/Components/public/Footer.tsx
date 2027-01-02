@@ -16,7 +16,7 @@ export function Footer() {
                 <div className="space-y-4">
                     <Logo light />
                     <p className="max-w-sm text-sm leading-relaxed">
-                        {site.name} is a Hong Kong trading company supplying agricultural products, spices, seafood and packaged foods to wholesale and food-business buyers worldwide.
+                        {site.name} is an international merchant trading company based in Hong Kong, supplying agricultural commodities and food products to importers, wholesalers, distributors and food manufacturers worldwide.
                     </p>
                     {Object.keys(site.social).length > 0 && (
                         <ul className="flex flex-wrap gap-2" aria-label="Social media">

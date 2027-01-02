@@ -1,7 +1,7 @@
-import { Fish, Leaf, Package, Ship, Snowflake, Sprout, Wheat, type LucideIcon } from 'lucide-react';
+import { Fish, Leaf, Nut, Package, Ship, Snowflake, Sprout, Wheat, type LucideIcon } from 'lucide-react';
 import { cn } from '@/Utils';
 
-const icons: Record<string, LucideIcon> = { wheat: Wheat, leaf: Leaf, snowflake: Snowflake, fish: Fish, package: Package, ship: Ship, sprout: Sprout };
+const icons: Record<string, LucideIcon> = { nut: Nut, wheat: Wheat, leaf: Leaf, snowflake: Snowflake, fish: Fish, package: Package, ship: Ship, sprout: Sprout };
 
 export function CategoryIcon({ icon, className }: { icon?: string | null; className?: string }) {
     const Icon = (icon && icons[icon]) || Sprout;

@@ -30,7 +30,7 @@ class PageController extends Controller
         $offices = Office::query()->active()->ordered()->get();
 
         return Inertia::render('Public/About', [
-            'seo' => $this->seo->make(['title' => $page->seo_title ?: 'About SANDARA Aung Co., Limited, Hong Kong', 'description' => $page->seo_description ?: $page->summary, 'jsonLd' => [$this->seo->organization()]]),
+            'seo' => $this->seo->make(['title' => $page->seo_title ?: 'About us', 'description' => $page->seo_description ?: $page->summary, 'jsonLd' => [$this->seo->organization()]]),
             'page' => $this->pagePayload($page),
             'facts' => [
                 ['label' => 'Headquarters', 'value' => config('sandara.locality').', '.config('sandara.region')],

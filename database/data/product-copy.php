@@ -113,6 +113,23 @@ return [
         'uses' => ['Bakery and confectionery', 'Breakfast cereals and trail mixes', 'Retail packing'],
     ],
 
+    // Areca nuts (betel nuts)
+    'whole-dried-areca-nuts' => [
+        'summary' => 'Whole sun-dried areca nuts (betel nuts), sorted by size and moisture, for importers, wholesalers and processors.',
+        'about' => 'Whole dried areca nuts are the most widely traded form of the nut. They are sun-dried, then sorted by size, colour and moisture, with broken and damaged nuts kept within agreed limits. Import rules for areca nut differ by country, so we confirm destination requirements before quoting.',
+        'uses' => ['Wholesale distribution', 'Cutting and slicing by processors', 'Repacking for retail markets'],
+    ],
+    'split-areca-nuts' => [
+        'summary' => 'Split areca nut halves, dried and graded, showing the marbled kernel buyers use to judge quality.',
+        'about' => 'Split areca nuts are whole kernels cut in half, so buyers can see the internal colour and marbling that indicate quality. They are dried, graded by size and colour and packed in bags to agreed specifications. We confirm destination import requirements before quoting.',
+        'uses' => ['Wholesale and distribution', 'Further slicing and processing', 'Repacking for retail markets'],
+    ],
+    'sliced-areca-nuts' => [
+        'summary' => 'Sliced and cut areca nut pieces, dried and packed for distributors, repackers and processors.',
+        'about' => 'Sliced areca nuts are cut from dried kernels into thin slices or small pieces, ready for repacking and further processing. Slice size, colour and moisture are agreed per order, and product is packed to keep out moisture in transit. Import rules for areca nut vary by country, so we check destination requirements first.',
+        'uses' => ['Repacking for retail', 'Distributors and wholesalers', 'Further processing'],
+    ],
+
     // Seafood
     'frozen-shrimp' => [
         'summary' => 'Frozen shrimp in shell-on, peeled and deveined styles, graded by count and shipped under temperature control.',

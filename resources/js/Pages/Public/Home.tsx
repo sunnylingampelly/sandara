@@ -13,7 +13,6 @@ import {
     Landmark,
     MapPin,
     MessageSquareText,
-    PackageCheck,
     Scale,
     Search,
     Ship,
@@ -48,11 +47,12 @@ const assurances = [
     { icon: Timer, label: 'Quotes within 2 business days' },
 ];
 
-const volumeReasons = [
-    { icon: Scale, title: 'Volumes that scale', text: 'From trial orders to full container loads and recurring monthly supply.' },
-    { icon: ClipboardCheck, title: 'Consistent quality', text: 'Grade, size and moisture agreed up front and checked before packing.' },
-    { icon: PackageCheck, title: 'Packing to your spec', text: 'Bags, bulk bags or cartons, with your labelling and marks on request.' },
-    { icon: Handshake, title: 'One accountable team', text: 'A single contact from quotation through shipment and after-sales.' },
+/** The company's four stated focus areas. */
+const focusAreas = [
+    { icon: ClipboardCheck, title: 'Quality assurance', text: 'Grade, size and moisture agreed up front, and every lot checked before packing.' },
+    { icon: Scale, title: 'Competitive sourcing', text: 'Reliable producers and suppliers compared to find the right quality at the right price.' },
+    { icon: Ship, title: 'Efficient logistics', text: 'Packing, export documents and shipping coordinated through to your destination port.' },
+    { icon: Handshake, title: 'Dependable trade', text: 'Written terms, realistic lead times and one accountable team from quotation to delivery.' },
 ];
 
 const steps = [
@@ -142,7 +142,7 @@ export default function Home({ hero, stats, categories, featured, brands, office
                         <img src={hero.image} alt="" className="size-full object-cover object-[center_70%] motion-safe:animate-hero-zoom lg:object-center" fetchPriority="high" decoding="async" />
                         <div className="absolute inset-0 bg-forest-950/10 lg:bg-forest-950/55" aria-hidden />
                         <p className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-forest-950/80 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-gold-300 ring-1 ring-white/15 lg:hidden">
-                            <span className="size-1.5 rounded-full bg-gold-400" aria-hidden /> Hong Kong · Global bulk supply
+                            <span className="size-1.5 rounded-full bg-gold-400" aria-hidden /> Hong Kong · International trade
                         </p>
                     </div>
                 )}
@@ -155,10 +155,10 @@ export default function Home({ hero, stats, categories, featured, brands, office
                 >
                     {!hero.image && (
                         <p className="mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-gold-300 ring-1 ring-white/15 lg:hidden">
-                            <span className="size-1.5 rounded-full bg-gold-400" aria-hidden /> Hong Kong · Global bulk supply
+                            <span className="size-1.5 rounded-full bg-gold-400" aria-hidden /> Hong Kong · International trade
                         </p>
                     )}
-                    <p className="eyebrow eyebrow-dark mb-6 hidden lg:inline-flex lg:short:mb-4">Hong Kong · Export · Import · Bulk supply</p>
+                    <p className="eyebrow eyebrow-dark mb-6 hidden lg:inline-flex lg:short:mb-4">Hong Kong · Sourcing · Grading · Global shipment</p>
                     <h1 id="hero-title" className={cn('max-w-4xl font-extrabold tracking-tight text-balance text-white', heroTitleSize(hero.title))}>
                         {hero.title}
                     </h1>
@@ -249,15 +249,21 @@ export default function Home({ hero, stats, categories, featured, brands, office
                         id="categories-title"
                         eyebrow="What we supply"
                         title="Product categories"
-                        intro="Staples, spices and foods sourced for importers, wholesalers and manufacturers."
+                        intro="Agricultural commodities and food products, sourced for importers, wholesalers, distributors and food manufacturers."
                         action={
                             <Link href="/products" className="hidden min-h-11 items-center gap-1 font-semibold text-forest-700 hover:underline sm:inline-flex">
                                 All products <ArrowRight className="size-4" aria-hidden />
                             </Link>
                         }
                     />
-                    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:grid-rows-2">
-                        <CategoryTile category={lead} large className="col-span-2 lg:col-span-1 lg:row-span-2" />
+                    {/* Five categories: a bento with the lead tile spanning two rows. Other counts: an even grid.
+                        On phones the lead tile spans the full width only when that leaves the rest in pairs. */}
+                    <div className={cn('grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3', rest.length === 4 && 'lg:grid-rows-2')}>
+                        <CategoryTile
+                            category={lead}
+                            large={rest.length === 4}
+                            className={cn(rest.length % 2 === 0 && 'col-span-2', 'lg:col-span-1', rest.length === 4 && 'lg:row-span-2')}
+                        />
                         {rest.map((c) => (
                             <CategoryTile key={c.id} category={c} />
                         ))}
@@ -282,13 +288,13 @@ export default function Home({ hero, stats, categories, featured, brands, office
                         <SectionHeading
                             id="volume-title"
                             light
-                            eyebrow="For volume buyers"
-                            title="Supply you can plan around"
-                            intro="Importers, distributors and food manufacturers work with us for steady volumes, clear specifications and paperwork that clears customs."
+                            eyebrow="Our focus"
+                            title="Dependable international trade"
+                            intro="We connect reliable producers and suppliers with importers, wholesalers, distributors and food manufacturers around the world."
                             className="sm:mb-8"
                         />
                         <ul className="grid gap-5 sm:grid-cols-2">
-                            {volumeReasons.map(({ icon: Icon, title, text }) => (
+                            {focusAreas.map(({ icon: Icon, title, text }) => (
                                 <li key={title} className="flex gap-4">
                                     <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-gold-400 ring-1 ring-white/15">
                                         <Icon className="size-6" aria-hidden />

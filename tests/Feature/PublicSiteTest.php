@@ -63,9 +63,9 @@ class PublicSiteTest extends TestCase
 
         $this->get('/quote')->assertInertia(fn (Assert $page) => $page
             ->component('Public/Quote')
-            ->has('productGroups', 5)
-            ->where('productGroups.1.label', 'Spices and herbs')
-            ->where('productGroups', fn ($groups) => collect($groups)->sum(fn ($g) => count($g['options'])) === 27
+            ->has('productGroups', 6)
+            ->where('productGroups.1.label', 'Spices and food ingredients')
+            ->where('productGroups', fn ($groups) => collect($groups)->sum(fn ($g) => count($g['options'])) === 30
                 && ! collect($groups)->flatMap(fn ($g) => $g['options'])->pluck('name')->contains('Black Pepper')));
     }
 

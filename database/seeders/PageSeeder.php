@@ -16,18 +16,35 @@ class PageSeeder extends Seeder
         $pages = [
             'about' => [
                 'title' => 'About SANDARA Aung Co., Limited',
-                'summary' => 'SANDARA Aung Co., Limited is a Hong Kong agricultural trading and food supply company serving wholesale buyers, distributors and food businesses around the world.',
+                'summary' => 'Based in Hong Kong, SANDARA Aung Co., Limited is an international merchant trading company specialising in the sourcing, quality grading, procurement and global shipment of agricultural commodities and food products.',
                 'body' => <<<'MD'
 ## Who we are
 
-SANDARA Aung Co., Limited is a trading company registered in Hong Kong, with its office in Sheung Wan. We connect growers, processors and food businesses with the buyers who need reliable supply, and work with importers, wholesalers, distributors and manufacturers who value consistent quality and clear communication.
+Based in Hong Kong, SANDARA Aung Co., Limited is an international merchant trading company specialising in the sourcing, quality grading, procurement and global shipment of agricultural commodities and food products. Our registered office is in Sheung Wan.
+
+We connect reliable producers and suppliers with international importers, wholesalers, distributors and food manufacturers.
+
+## What we supply
+
+- Grains and agricultural commodities
+- Spices and food ingredients
+- Areca nuts (betel nuts)
+- Seafood and marine products
+- Packaged and processed food products
 
 ## What we do
 
-- **Sourcing** of agricultural commodities, spices, seafood and packaged foods
-- **Quality control**: grading, cleaning and packing to agreed specifications
-- **Trade support**: quotations, documentation and shipping coordination
-- **Long-term supply** partnerships with importers, distributors and retailers
+- **Sourcing and procurement** from reliable producers and suppliers
+- **Quality grading**: cleaning, grading and packing to agreed specifications
+- **Global shipment**: export documents, logistics and shipping coordination to your port
+- **Long-term supply** partnerships with importers, distributors and food manufacturers
+
+## Our focus
+
+- **Quality assurance** on every lot we ship
+- **Competitive sourcing** across our network of producers and suppliers
+- **Efficient logistics** from origin to your destination port
+- **Dependable trade solutions** with clear terms and one accountable team
 
 ## How we work
 
@@ -58,8 +75,9 @@ Partners, distributors and media may use the SANDARA Aung Co., Limited name and 
 
 | Colour | Hex |
 | --- | --- |
-| Forest green | #1B4332 |
-| Leaf green | #40916C |
+| Logo green | #037201 |
+| Logo red | #FB0100 |
+| Forest green | #123F20 |
 | Harvest gold | #D4A843 |
 | Cream | #F8F7F2 |
 

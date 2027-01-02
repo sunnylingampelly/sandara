@@ -22,11 +22,13 @@ class SettingsService
 
     public const ADDRESS = "No. 5, 17/F, Strand 50\n50 Bonham Strand, Sheung Wan\nHong Kong";
 
-    public const TAGLINE = 'Agricultural trading from Hong Kong';
+    public const TAGLINE = 'International merchant trading from Hong Kong';
 
-    public const HERO_SUBTITLE = 'From Hong Kong, SANDARA Aung Co., Limited sources, grades and ships grains, spices, nuts, seafood and packaged foods for importers, distributors and food manufacturers worldwide.';
+    public const HERO_TITLE = 'Agricultural commodities and food products, traded worldwide';
 
-    public const DESCRIPTION = 'SANDARA Aung Co., Limited is a Hong Kong agricultural trading company. Browse grains, pulses, spices, nuts, seafood and processed foods, and request a quotation for international delivery.';
+    public const HERO_SUBTITLE = 'Based in Hong Kong, SANDARA Aung Co., Limited is an international merchant trading company. We source, grade, procure and ship grains, spices, areca nuts, seafood and packaged foods for importers, wholesalers, distributors and food manufacturers.';
+
+    public const DESCRIPTION = 'SANDARA Aung Co., Limited is a Hong Kong merchant trading company sourcing, grading and shipping grains, spices, areca nuts, seafood and packaged foods worldwide.';
 
     /**
      * Definition of every setting: group => key => [label, type, default, help].
@@ -58,7 +60,7 @@ class SettingsService
                 'youtube_url' => ['label' => 'YouTube', 'type' => 'url', 'default' => ''],
             ],
             'homepage' => [
-                'hero_title' => ['label' => 'Hero heading', 'type' => 'text', 'default' => 'Agricultural commodities, supplied at scale'],
+                'hero_title' => ['label' => 'Hero heading', 'type' => 'text', 'default' => self::HERO_TITLE],
                 'hero_subtitle' => ['label' => 'Hero introduction', 'type' => 'textarea', 'default' => self::HERO_SUBTITLE],
                 'hero_image' => ['label' => 'Hero photograph', 'type' => 'image', 'default' => '', 'help' => 'Use an authentic company photograph (warehouse, produce or team). Landscape, at least 1600px wide.'],
                 'stat_export_volume' => ['label' => 'Annual export volume (optional)', 'type' => 'text', 'default' => '', 'help' => 'Only publish a verified figure, e.g. "USD 20M+". Leave empty to hide.'],

@@ -55,7 +55,7 @@ class CategoryController extends ResourceController
             Field::make('description', 'Description', 'markdown'),
             Field::make('icon', 'Icon', 'select', ['width' => 'half', 'placeholder' => 'Default', 'options' => self::options([
                 'wheat' => 'Grains & seeds', 'leaf' => 'Spices & herbs', 'snowflake' => 'Frozen', 'fish' => 'Fish & seafood',
-                'package' => 'Processed & packed', 'ship' => 'Import / export', 'sprout' => 'Fresh produce',
+                'package' => 'Processed & packed', 'ship' => 'Import / export', 'sprout' => 'Fresh produce', 'nut' => 'Nuts & areca',
             ])]),
             Field::make('image_path', 'Image', 'image', ['width' => 'half']),
             ...Field::visibility(),
