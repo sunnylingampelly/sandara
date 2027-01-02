@@ -119,21 +119,13 @@ export function Footer() {
                                 { label: 'Privacy policy', href: '/privacy-policy' },
                                 { label: 'Terms and conditions', href: '/terms-and-conditions' },
                                 { label: 'Cookie policy', href: '/cookie-policy' },
-                                { label: 'Sitemap', href: '/sitemap.xml' },
-                                { label: 'Photo credits', href: '/credits' },
                             ],
                             site.nav.hidden,
                         ).map(({ label, href }) => (
                             <li key={href}>
-                                {href.endsWith('.xml') ? (
-                                    <a href={href} className="inline-flex min-h-11 items-center hover:text-white">
-                                        {label}
-                                    </a>
-                                ) : (
-                                    <Link href={href} className="inline-flex min-h-11 items-center hover:text-white">
-                                        {label}
-                                    </Link>
-                                )}
+                                <Link href={href} className="inline-flex min-h-11 items-center hover:text-white">
+                                    {label}
+                                </Link>
                             </li>
                         ))}
                     </ul>
