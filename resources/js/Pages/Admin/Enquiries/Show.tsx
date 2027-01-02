@@ -1,11 +1,12 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
-import { ArrowLeft, ExternalLink, Mail, MessageCircle, Phone, Send, Trash2 } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Mail, Phone, Send, Trash2 } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { AdminHeader, ConfirmDialog, StatusBadge } from '@/Components/admin/ui';
 import { Button, ButtonLink } from '@/Components/ui/Button';
 import { Field, Select, Textarea } from '@/Components/ui/Form';
 import { Card } from '@/Components/ui/Misc';
 import type { Option } from '@/Types';
+import { WhatsAppIcon } from '@/Components/ui/WhatsAppIcon';
 import { telHref, whatsappHref } from '@/Utils';
 
 interface Enquiry {
@@ -99,7 +100,7 @@ export default function EnquiryShow({ enquiry, statuses, staff, canDelete }: { e
                                 </ButtonLink>
                             )}
                             {enquiry.phone && (
-                                <ButtonLink href={whatsappHref(enquiry.phone, `Hello ${enquiry.name}, this is SANDARA Aung Co., Limited about your request ${enquiry.reference}.`)} variant="secondary" icon={<MessageCircle className="size-4" aria-hidden />} full>
+                                <ButtonLink href={whatsappHref(enquiry.phone, `Hello ${enquiry.name}, this is SANDARA Aung Co., Limited about your request ${enquiry.reference}.`)} variant="secondary" icon={<WhatsAppIcon className="size-4" />} full>
                                     WhatsApp
                                 </ButtonLink>
                             )}

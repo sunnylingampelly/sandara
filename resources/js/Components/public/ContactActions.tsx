@@ -1,5 +1,6 @@
-import { Mail, MessageCircle, Phone } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
 import { ButtonLink } from '@/Components/ui/Button';
+import { WhatsAppIcon } from '@/Components/ui/WhatsAppIcon';
 import { useSite } from '@/Hooks/useShared';
 import { cn, telHref, whatsappHref } from '@/Utils';
 
@@ -14,7 +15,7 @@ export function ContactActions({ message, className, stacked }: { message?: stri
                 </ButtonLink>
             )}
             {site.whatsapp && (
-                <ButtonLink href={whatsappHref(site.whatsapp, message)} variant="secondary" icon={<MessageCircle className="size-5 text-forest-600" aria-hidden />} full>
+                <ButtonLink href={whatsappHref(site.whatsapp, message)} variant="secondary" icon={<WhatsAppIcon />} full>
                     WhatsApp
                 </ButtonLink>
             )}
